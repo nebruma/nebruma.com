@@ -1,0 +1,12 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    uses: nebruma/.github/.github/workflows/port-ci.yml@main
+    with:
+      install-python-pillow: true
