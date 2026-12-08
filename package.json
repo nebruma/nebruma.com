@@ -9,7 +9,7 @@
     "test": "node --test \"tests/**/*.test.mjs\""
   },
   "devDependencies": {
-    "@nebruma/palette": "file:../palette"
+    "@nebruma/palette": "^0.1.0"
   },
   "license": "MIT"
 }
