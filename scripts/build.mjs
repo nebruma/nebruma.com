@@ -977,7 +977,7 @@ ${paletteCssInline}
       <div class="hero-emblem">
         ${logoSvgInline.replace(/id="(title|desc|rim|wall|shadow|glow|mist|side|side-clip|side-lit|high|high-clip|pillar-base)"/g, 'id="hero-$1"').replace(/url\(#([^)]+)\)/g, 'url(#hero-$1)').replace(/href="#([^"]+)"/g, 'href="#hero-$1"').replace('aria-labelledby="title desc"', 'aria-labelledby="hero-title hero-desc"')}
       </div>
-      <h1>One space palette.<br />Every editor and terminal.</h1>
+      <h1>The theme of the Universe</h1>
       <p class="lead">
         <strong>Nebruma Dark</strong> pairs a deep violet-black void with electric turquoise control flow, sky-blue strings, gold numbers and nebula purple. <strong>Nebruma Light</strong> keeps every semantic role crisp on a pale mist base.
       </p>
