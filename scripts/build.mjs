@@ -983,7 +983,7 @@ ${paletteCssInline}
       </p>
       <div class="badges">
         <span class="badge"><span class="dot" style="background:var(--nebruma-mint)"></span>WCAG AA ≥ 4.5:1 (comments included)</span>
-        <span class="badge"><span class="dot" style="background:var(--nebruma-comet)"></span>${PORTS.length} repositories</span>
+        <span class="badge"><span class="dot" style="background:var(--nebruma-comet)"></span>${PORTS.length} ports</span>
         <span class="badge"><span class="dot" style="background:var(--nebruma-nova)"></span>@nebruma/palette v${version}</span>
       </div>
       <div class="hero-actions">
