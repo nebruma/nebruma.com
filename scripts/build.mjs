@@ -1250,10 +1250,12 @@ ${PORTS.map((p) => `        <article class="port-card" data-cat="${p.category}" 
         card.style.display = okCat && okQ ? "" : "none";
       });
     }
-    document.querySelectorAll("[data-cat]").forEach((b) => {
+    // Only the filter buttons: port cards also carry data-cat (their category).
+    const catButtons = document.querySelectorAll(".filter-pills [data-cat]");
+    catButtons.forEach((b) => {
       b.addEventListener("click", () => {
         activeCat = b.dataset.cat;
-        document.querySelectorAll("[data-cat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        catButtons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         filterPorts();
       });
     });

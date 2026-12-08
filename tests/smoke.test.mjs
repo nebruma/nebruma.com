@@ -34,3 +34,10 @@ test("og.png is a valid 1200x630 PNG", () => {
   assert.equal(buf.readUInt32BE(16), 1200);
   assert.equal(buf.readUInt32BE(20), 630);
 });
+
+test("category filter listens only to the filter buttons, not the port cards", () => {
+  const html = readFileSync(join(dist, "index.html"), "utf8");
+  // Port cards also carry data-cat, so a bare [data-cat] selector makes a card click filter the grid.
+  assert.ok(!html.includes('querySelectorAll("[data-cat]")'), "filter script selects every [data-cat] element");
+  assert.ok(html.includes('querySelectorAll(".filter-pills [data-cat]")'), "filter script is not scoped to .filter-pills");
+});
