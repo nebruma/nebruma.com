@@ -391,6 +391,9 @@ npm install && npm run build`,
   },
 ];
 
+// Real ports only: "core" entries (palette, wallpapers, this website) are not ports.
+const PORT_COUNT = PORTS.filter((p) => p.category !== "core").length;
+
 const NEUTRAL_KEYS = [
   "crust", "mantle", "base", "surface0", "surface1", "surface2",
   "overlay0", "overlay1", "comment", "subtext", "text", "bright", "sel",
@@ -962,7 +965,7 @@ ${paletteCssInline}
       <nav class="nav-links" aria-label="Primary">
         <a href="#preview">Preview</a>
         <a href="#palette">Palette</a>
-        <a href="#ports">Ports (${PORTS.length})</a>
+        <a href="#ports">Ports (${PORT_COUNT})</a>
         <a href="https://github.com/nebruma">GitHub</a>
       </nav>
       <div class="mode-switch" role="group" aria-label="Theme mode">
@@ -983,11 +986,11 @@ ${paletteCssInline}
       </p>
       <div class="badges">
         <span class="badge"><span class="dot" style="background:var(--nebruma-mint)"></span>WCAG AA ≥ 4.5:1 (comments included)</span>
-        <span class="badge"><span class="dot" style="background:var(--nebruma-comet)"></span>${PORTS.length} ports</span>
+        <span class="badge"><span class="dot" style="background:var(--nebruma-comet)"></span>${PORT_COUNT} ports</span>
         <span class="badge"><span class="dot" style="background:var(--nebruma-nova)"></span>@nebruma/palette v${version}</span>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#ports">Browse all ${PORTS.length} ports</a>
+        <a class="btn btn-primary" href="#ports">Browse all ${PORT_COUNT} ports</a>
         <a class="btn" href="#palette">Inspect palette &amp; contrast</a>
         <a class="btn" href="https://github.com/nebruma">github.com/nebruma</a>
       </div>
@@ -1264,4 +1267,4 @@ ${PORTS.map((p) => `        <article class="port-card" data-cat="${p.category}" 
 `;
 
 writeFileSync(join(dist, "index.html"), html);
-console.log(`nebruma.com: built dist/ (${PORTS.length} ports, og.png, palette v${version})`);
+console.log(`nebruma.com: built dist/ (${PORT_COUNT} ports, og.png, palette v${version})`);
