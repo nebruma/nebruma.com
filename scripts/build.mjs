@@ -286,6 +286,16 @@ set -g @plugin 'nebruma/tmux'`,
     install: `# Ask T3 Code to apply themes/nebruma.json as "nebruma"`,
   },
   {
+    id: "claude-code",
+    name: "Claude Code",
+    category: "tools",
+    format: "Claude Code plugin",
+    summary: "A Dark and Light look for the Claude desktop and mobile apps, following the app's mode.",
+    install: `# In a Claude Code terminal session:
+/plugin install nebruma --marketplace nebruma/claude-code
+# Terminal: use a Nebruma terminal theme, then /theme → an ANSI colours theme`,
+  },
+  {
     id: "highlightjs",
     name: "highlight.js",
     category: "tools",
