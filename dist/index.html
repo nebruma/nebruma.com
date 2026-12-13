@@ -981,8 +981,10 @@ colorscheme nebruma</code></pre>
           <p>Covers VS Code, Cursor, Windsurf and VSCodium with full semantic highlighting.</p>
           <details>
             <summary>Install instructions</summary>
-            <pre class="port-code mono"><code>code --install-extension nebruma.nebruma
-# Or install via VS Code Marketplace / Open VSX: search &quot;Nebruma&quot;</code></pre>
+            <pre class="port-code mono"><code>mkdir -p ~/.vscode/extensions
+git clone https://github.com/nebruma/vscode ~/.vscode/extensions/nebruma.nebruma
+# Reload VS Code and select Nebruma Dark or Light in Preferences → Color Theme.
+# For Cursor, use ~/.cursor/extensions instead.</code></pre>
           </details>
           <div class="port-foot">
             <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/vscode</span>
@@ -997,8 +999,8 @@ colorscheme nebruma</code></pre>
           <p>IntelliJ IDEA, WebStorm, PyCharm, GoLand, RustRover and Android Studio.</p>
           <details>
             <summary>Install instructions</summary>
-            <pre class="port-code mono"><code># Install &quot;Nebruma&quot; from JetBrains Marketplace, or import:
-# Settings → Editor → Color Scheme → Import Scheme → themes/Nebruma Dark.icls</code></pre>
+            <pre class="port-code mono"><code># Download themes/Nebruma Dark.icls or themes/Nebruma Light.icls.
+# Settings → Editor → Color Scheme → Import Scheme → IntelliJ IDEA color scheme</code></pre>
           </details>
           <div class="port-foot">
             <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/jetbrains</span>
@@ -1013,8 +1015,9 @@ colorscheme nebruma</code></pre>
           <p>Native Zed extension with Nebruma Dark, Nebruma Light and multiplayer cursors.</p>
           <details>
             <summary>Install instructions</summary>
-            <pre class="port-code mono"><code># Open Zed Extensions (Cmd+Shift+X) and install &quot;Nebruma&quot;
-# Or copy themes/nebruma.json into ~/.config/zed/themes/</code></pre>
+            <pre class="port-code mono"><code>mkdir -p ~/.config/zed/themes
+curl -fsSL https://raw.githubusercontent.com/nebruma/zed/main/themes/nebruma.json -o ~/.config/zed/themes/nebruma.json
+# Select Nebruma Dark or Light in the theme selector.</code></pre>
           </details>
           <div class="port-foot">
             <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/zed</span>
@@ -1439,6 +1442,7 @@ cp themes/nebruma.json ~/.config/opencode/themes/
           <details>
             <summary>Install instructions</summary>
             <pre class="port-code mono"><code>git clone https://github.com/nebruma/nebruma.com
+cd nebruma.com
 npm install &amp;&amp; npm run build</code></pre>
           </details>
           <div class="port-foot">

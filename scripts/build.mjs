@@ -129,8 +129,10 @@ colorscheme nebruma`,
     category: "editors",
     format: "Theme JSON",
     summary: "Covers VS Code, Cursor, Windsurf and VSCodium with full semantic highlighting.",
-    install: `code --install-extension nebruma.nebruma
-# Or install via VS Code Marketplace / Open VSX: search "Nebruma"`,
+    install: `mkdir -p ~/.vscode/extensions
+git clone https://github.com/nebruma/vscode ~/.vscode/extensions/nebruma.nebruma
+# Reload VS Code and select Nebruma Dark or Light in Preferences → Color Theme.
+# For Cursor, use ~/.cursor/extensions instead.`,
   },
   {
     id: "jetbrains",
@@ -138,8 +140,8 @@ colorscheme nebruma`,
     category: "editors",
     format: ".theme.json + .icls",
     summary: "IntelliJ IDEA, WebStorm, PyCharm, GoLand, RustRover and Android Studio.",
-    install: `# Install "Nebruma" from JetBrains Marketplace, or import:
-# Settings → Editor → Color Scheme → Import Scheme → themes/Nebruma Dark.icls`,
+    install: `# Download themes/Nebruma Dark.icls or themes/Nebruma Light.icls.
+# Settings → Editor → Color Scheme → Import Scheme → IntelliJ IDEA color scheme`,
   },
   {
     id: "zed",
@@ -147,8 +149,9 @@ colorscheme nebruma`,
     category: "editors",
     format: "Theme JSON",
     summary: "Native Zed extension with Nebruma Dark, Nebruma Light and multiplayer cursors.",
-    install: `# Open Zed Extensions (Cmd+Shift+X) and install "Nebruma"
-# Or copy themes/nebruma.json into ~/.config/zed/themes/`,
+    install: `mkdir -p ~/.config/zed/themes
+curl -fsSL https://raw.githubusercontent.com/nebruma/zed/main/themes/nebruma.json -o ~/.config/zed/themes/nebruma.json
+# Select Nebruma Dark or Light in the theme selector.`,
   },
   {
     id: "sublime-text",
@@ -397,6 +400,7 @@ cp themes/nebruma.json ~/.config/opencode/themes/
     format: "Static HTML",
     summary: "This website, generated directly from @nebruma/palette.",
     install: `git clone https://github.com/nebruma/nebruma.com
+cd nebruma.com
 npm install && npm run build`,
   },
 ];
