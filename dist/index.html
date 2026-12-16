@@ -789,7 +789,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#preview">Preview</a>
         <a href="#palette">Palette</a>
-        <a href="#ports">Ports (28)</a>
+        <a href="#ports">Ports (34)</a>
         <a href="https://github.com/nebruma">GitHub</a>
       </nav>
       <div class="mode-switch" role="group" aria-label="Theme mode">
@@ -862,11 +862,11 @@
       </p>
       <div class="badges">
         <span class="badge"><span class="dot" style="background:var(--nebruma-mint)"></span>WCAG AA ≥ 4.5:1 (comments included)</span>
-        <span class="badge"><span class="dot" style="background:var(--nebruma-comet)"></span>28 ports</span>
+        <span class="badge"><span class="dot" style="background:var(--nebruma-comet)"></span>34 ports</span>
         <span class="badge"><span class="dot" style="background:var(--nebruma-nova)"></span>@nebruma/palette v0.1.0</span>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#ports">Browse all 28 ports</a>
+        <a class="btn btn-primary" href="#ports">Browse all 34 ports</a>
         <a class="btn" href="#palette">Inspect palette &amp; contrast</a>
         <a class="btn" href="https://github.com/nebruma">github.com/nebruma</a>
       </div>
@@ -922,7 +922,7 @@
 
       <div class="port-controls">
         <div class="filter-pills" role="group" aria-label="Filter ports">
-          <button type="button" data-cat="all" aria-pressed="true">All (31)</button>
+          <button type="button" data-cat="all" aria-pressed="true">All (37)</button>
           <button type="button" data-cat="editors" aria-pressed="false">Editors</button>
           <button type="button" data-cat="terminals" aria-pressed="false">Terminals</button>
           <button type="button" data-cat="tools" aria-pressed="false">Tools &amp; Web</button>
@@ -1088,6 +1088,22 @@ theme = &quot;nebruma_dark&quot;</code></pre>
             <a href="https://github.com/nebruma/xcode">Repository →</a>
           </div>
         </article>
+        <article class="port-card" data-cat="editors" data-search="notepad++ notepad-plus-plus style xml all 93 built-in languages, editor margins, search marks and tab colours.">
+          <div class="port-head">
+            <h3>Notepad++</h3>
+            <span class="port-format mono">Style XML</span>
+          </div>
+          <p>All 93 built-in languages, editor margins, search marks and tab colours.</p>
+          <details>
+            <summary>Install instructions</summary>
+            <pre class="port-code mono"><code># Copy themes/Nebruma *.xml into %APPDATA%\Notepad++\themes\
+# Then Settings → Style Configurator → Select theme</code></pre>
+          </details>
+          <div class="port-foot">
+            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/notepad-plus-plus</span>
+            <a href="https://github.com/nebruma/notepad-plus-plus">Repository →</a>
+          </div>
+        </article>
         <article class="port-card" data-cat="terminals" data-search="ghostty / rex ghostty theme file all 16 ansi colours, nebula cursor and selection for ghostty and rex.">
           <div class="port-head">
             <h3>Ghostty / Rex</h3>
@@ -1236,6 +1252,24 @@ set -g @plugin 'nebruma/tmux'</code></pre>
           <div class="port-foot">
             <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/tmux</span>
             <a href="https://github.com/nebruma/tmux">Repository →</a>
+          </div>
+        </article>
+        <article class="port-card" data-cat="terminals" data-search="hyper hyper hyper plugin background, cursor, selection, ansi 16 and tab bar for the hyper terminal.">
+          <div class="port-head">
+            <h3>Hyper</h3>
+            <span class="port-format mono">Hyper plugin</span>
+          </div>
+          <p>Background, cursor, selection, ANSI 16 and tab bar for the Hyper terminal.</p>
+          <details>
+            <summary>Install instructions</summary>
+            <pre class="port-code mono"><code>git clone https://github.com/nebruma/hyper ~/.hyper_plugins/local/hyper-nebruma
+// In ~/.hyper.js:
+config: { nebruma: { flavor: &quot;dark&quot; } },
+localPlugins: [&quot;hyper-nebruma&quot;],</code></pre>
+          </details>
+          <div class="port-foot">
+            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/hyper</span>
+            <a href="https://github.com/nebruma/hyper">Repository →</a>
           </div>
         </article>
         <article class="port-card" data-cat="tools" data-search="t3 code t3code theme json all 61 t3 code colour roles with automatic dark and light variants.">
@@ -1400,6 +1434,70 @@ cp themes/nebruma.json ~/.config/opencode/themes/
           <div class="port-foot">
             <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/opencode</span>
             <a href="https://github.com/nebruma/opencode">Repository →</a>
+          </div>
+        </article>
+        <article class="port-card" data-cat="tools" data-search="chrome chrome theme extension frame, tabs, toolbar, address bar and new tab page for chrome and chromium browsers.">
+          <div class="port-head">
+            <h3>Chrome</h3>
+            <span class="port-format mono">Theme extension</span>
+          </div>
+          <p>Frame, tabs, toolbar, address bar and New Tab page for Chrome and Chromium browsers.</p>
+          <details>
+            <summary>Install instructions</summary>
+            <pre class="port-code mono"><code># chrome://extensions → Developer mode → Load unpacked
+# Select themes/dark or themes/light</code></pre>
+          </details>
+          <div class="port-foot">
+            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/chrome</span>
+            <a href="https://github.com/nebruma/chrome">Repository →</a>
+          </div>
+        </article>
+        <article class="port-card" data-cat="tools" data-search="slack slack theme string sidebar, top bar, selection, presence and mention colours.">
+          <div class="port-head">
+            <h3>Slack</h3>
+            <span class="port-format mono">Theme string</span>
+          </div>
+          <p>Sidebar, top bar, selection, presence and mention colours.</p>
+          <details>
+            <summary>Install instructions</summary>
+            <pre class="port-code mono"><code># Preferences → Themes → Import theme, then paste:
+# themes/nebruma-dark.txt or themes/nebruma-light.txt</code></pre>
+          </details>
+          <div class="port-foot">
+            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/slack</span>
+            <a href="https://github.com/nebruma/slack">Repository →</a>
+          </div>
+        </article>
+        <article class="port-card" data-cat="tools" data-search="raycast raycast theme link one-click raycast://theme links for dark and light (raycast pro).">
+          <div class="port-head">
+            <h3>Raycast</h3>
+            <span class="port-format mono">Theme link</span>
+          </div>
+          <p>One-click raycast://theme links for Dark and Light (Raycast Pro).</p>
+          <details>
+            <summary>Install instructions</summary>
+            <pre class="port-code mono"><code># Open the &quot;add to Raycast&quot; links in the README,
+# then Raycast Settings → Appearance → Nebruma Dark / Light</code></pre>
+          </details>
+          <div class="port-foot">
+            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/raycast</span>
+            <a href="https://github.com/nebruma/raycast">Repository →</a>
+          </div>
+        </article>
+        <article class="port-card" data-cat="tools" data-search="monkeytype monkeytype custom theme typing test colours with a comet caret, as one-click custom theme links.">
+          <div class="port-head">
+            <h3>Monkeytype</h3>
+            <span class="port-format mono">Custom theme</span>
+          </div>
+          <p>Typing test colours with a comet caret, as one-click custom theme links.</p>
+          <details>
+            <summary>Install instructions</summary>
+            <pre class="port-code mono"><code># Open the &quot;apply on monkeytype.com&quot; links in the README,
+# then Settings → Theme → Custom → Save</code></pre>
+          </details>
+          <div class="port-foot">
+            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/monkeytype</span>
+            <a href="https://github.com/nebruma/monkeytype">Repository →</a>
           </div>
         </article>
         <article class="port-card" data-cat="core" data-search="palette palette json / css / scss / lua single source of truth with 16 wcag &amp; ciede2000 quality gates.">

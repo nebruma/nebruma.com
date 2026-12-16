@@ -14,11 +14,11 @@ test("required static assets exist in dist/", () => {
   assert.equal(readFileSync(join(dist, "CNAME"), "utf8").trim(), "nebruma.com");
 });
 
-test("index.html renders cleanly with all 30 ports, valid inline JS, and zero placeholders", () => {
+test("index.html renders cleanly with every port, valid inline JS, and zero placeholders", () => {
   const html = readFileSync(join(dist, "index.html"), "utf8");
   assert.match(html, /<!doctype html>/i);
   assert.doesNotMatch(html, /\bundefined\b|\bNaN\b/);
-  for (const repo of ["nvim", "vim", "vscode", "jetbrains", "zed", "ghostty", "iterm2", "highlightjs", "t3code", "wallpapers", "palette", "opencode", "obsidian"]) {
+  for (const repo of ["nvim", "vim", "vscode", "jetbrains", "zed", "ghostty", "iterm2", "highlightjs", "t3code", "wallpapers", "palette", "opencode", "obsidian", "chrome", "hyper", "monkeytype", "slack", "raycast", "notepad-plus-plus"]) {
     assert.ok(html.includes(`github.com/nebruma/${repo}`), `missing link for ${repo}`);
   }
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];

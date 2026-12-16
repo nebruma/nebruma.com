@@ -190,6 +190,16 @@ theme = "nebruma_dark"`,
     install: `cp themes/*.xccolortheme ~/Library/Developer/Xcode/UserData/FontAndColorThemes/`,
   },
 
+  {
+    id: "notepad-plus-plus",
+    name: "Notepad++",
+    category: "editors",
+    format: "Style XML",
+    summary: "All 93 built-in languages, editor margins, search marks and tab colours.",
+    install: `# Copy themes/Nebruma *.xml into %APPDATA%\\Notepad++\\themes\\
+# Then Settings → Style Configurator → Select theme`,
+  },
+
   // Terminals
   {
     id: "ghostty",
@@ -277,6 +287,18 @@ cp themes/nebruma_*.yaml ~/.warp/themes/`,
     install: `# In ~/.tmux.conf (with TPM):
 set -g @nebruma_flavour 'dark'
 set -g @plugin 'nebruma/tmux'`,
+  },
+
+  {
+    id: "hyper",
+    name: "Hyper",
+    category: "terminals",
+    format: "Hyper plugin",
+    summary: "Background, cursor, selection, ANSI 16 and tab bar for the Hyper terminal.",
+    install: `git clone https://github.com/nebruma/hyper ~/.hyper_plugins/local/hyper-nebruma
+// In ~/.hyper.js:
+config: { nebruma: { flavor: "dark" } },
+localPlugins: ["hyper-nebruma"],`,
   },
 
   // Tools & Web
@@ -373,6 +395,43 @@ source /path/to/nebruma/fzf/themes/nebruma-dark.fish`,
     install: `mkdir -p ~/.config/opencode/themes
 cp themes/nebruma.json ~/.config/opencode/themes/
 # Set "theme": "nebruma" in ~/.config/opencode/opencode.json`,
+  },
+
+  {
+    id: "chrome",
+    name: "Chrome",
+    category: "tools",
+    format: "Theme extension",
+    summary: "Frame, tabs, toolbar, address bar and New Tab page for Chrome and Chromium browsers.",
+    install: `# chrome://extensions → Developer mode → Load unpacked
+# Select themes/dark or themes/light`,
+  },
+  {
+    id: "slack",
+    name: "Slack",
+    category: "tools",
+    format: "Theme string",
+    summary: "Sidebar, top bar, selection, presence and mention colours.",
+    install: `# Preferences → Themes → Import theme, then paste:
+# themes/nebruma-dark.txt or themes/nebruma-light.txt`,
+  },
+  {
+    id: "raycast",
+    name: "Raycast",
+    category: "tools",
+    format: "Theme link",
+    summary: "One-click raycast://theme links for Dark and Light (Raycast Pro).",
+    install: `# Open the "add to Raycast" links in the README,
+# then Raycast Settings → Appearance → Nebruma Dark / Light`,
+  },
+  {
+    id: "monkeytype",
+    name: "Monkeytype",
+    category: "tools",
+    format: "Custom theme",
+    summary: "Typing test colours with a comet caret, as one-click custom theme links.",
+    install: `# Open the "apply on monkeytype.com" links in the README,
+# then Settings → Theme → Custom → Save`,
   },
 
   // Brand & Core
