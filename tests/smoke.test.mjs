@@ -8,10 +8,28 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 
 test("required static assets exist in dist/", () => {
-  for (const f of ["index.html", "palette.css", "logo.svg", "favicon.svg", "apple-touch-icon.png", "og.png", "CNAME"]) {
+  for (const f of [
+    "index.html", "palette.css", "logo.svg", "favicon.svg", "apple-touch-icon.png", "og.png", "CNAME",
+    "universe.webp", "universe-light.webp", "space-grotesk.woff2", "space-grotesk-LICENSE.txt",
+  ]) {
     assert.ok(existsSync(join(dist, f)), `missing dist/${f}`);
   }
   assert.equal(readFileSync(join(dist, "CNAME"), "utf8").trim(), "nebruma.com");
+});
+
+test("the built site includes both skies, the local font and motion controls", () => {
+  const html = readFileSync(join(dist, "index.html"), "utf8");
+  for (const sky of ["universe.webp", "universe-light.webp"]) {
+    assert.ok(html.includes(`url("${sky}")`));
+    const bytes = readFileSync(join(dist, sky));
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+    assert.deepEqual(bytes, readFileSync(join(root, "assets", sky)));
+  }
+  assert.ok(html.includes('url("space-grotesk.woff2")'));
+  assert.equal(readFileSync(join(dist, "space-grotesk.woff2")).toString("ascii", 0, 4), "wOF2");
+  assert.match(html, /<canvas id="stars" aria-hidden="true"/);
+  assert.match(html, /<button id="motion"[^>]+aria-label="Pause animations"/);
+  assert.ok(html.includes(readFileSync(join(root, "assets", "motion.js"), "utf8")));
 });
 
 test("index.html renders cleanly with every port, valid inline JS, and zero placeholders", () => {

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Nebruma — A dark, vibrant space colour scheme</title>
-  <meta name="description" content="One space-inspired colour palette with Dark and Light modes across 30 editors, terminals and developer tools. Every syntax colour passes WCAG AA." />
+  <meta name="description" content="One space-inspired colour palette with Dark and Light modes across 34 editors, terminals and developer tools. Every syntax colour passes WCAG AA." />
   <meta property="og:title" content="Nebruma — One palette, every editor and terminal" />
   <meta property="og:description" content="Nebruma Dark and Nebruma Light. Electric turquoise, sky-blue strings, gold numbers and nebula purple on a deep violet-black void." />
   <meta property="og:image" content="https://nebruma.com/og.png" />
@@ -234,659 +234,830 @@
     (function () {
       try {
         var saved = localStorage.getItem("nebruma-mode");
-        var mode = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        var mode = saved === "light" || saved === "dark" ? saved :
+          (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         document.documentElement.setAttribute("data-nebruma", mode);
       } catch (_) {}
     })();
   </script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--nebruma-base);
-      color: var(--nebruma-text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 180ms ease, color 180ms ease;
-    }
-    code, pre, .mono {
-      font-family: "JetBrains Mono", "Berkeley Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    a { color: var(--nebruma-sky); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("space-grotesk.woff2") format("woff2");
+}
 
-    /* Ambient top nebula glow */
-    .nebula-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(60% 45% at 22% 8%, color-mix(in srgb, var(--nebruma-nebula) 15%, transparent), transparent 70%),
-        radial-gradient(50% 40% at 82% 12%, color-mix(in srgb, var(--nebruma-comet) 10%, transparent), transparent 70%),
-        radial-gradient(45% 35% at 52% 0%, color-mix(in srgb, var(--nebruma-pink) 9%, transparent), transparent 70%);
-    }
+:root {
+  --sky: #040316;
+  --scene: url("universe.webp");
+  --heading: linear-gradient(105deg, #9be7ff 2%, #aba5ff 32%, #dc9cff 55%, #ff98cd 77%, #ffcca1 98%);
+  --glass: rgb(15 14 36 / .68);
+  --line: rgb(203 199 255 / .19);
+  --secondary: #ccc9e2;
+  --shadow: rgb(0 0 15 / .42);
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --bar-height: 76px;
+}
+[data-nebruma="light"] {
+  --sky: #f0edff;
+  --scene: url("universe-light.webp");
+  --heading: linear-gradient(105deg, #1163ac, #6542ce 35%, #9222bf 60%, #c11b66 86%, #b44719);
+  --glass: rgb(252 251 255 / .68);
+  --line: rgb(61 37 108 / .2);
+  --secondary: #3d345d;
+  --shadow: rgb(60 38 114 / .14);
+}
 
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--sky); scroll-padding-top: calc(var(--bar-height) + 24px); }
+body {
+  margin: 0;
+  color: var(--nebruma-text);
+  font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+code, pre, .mono {
+  font-family: "JetBrains Mono", "Berkeley Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+a { color: var(--nebruma-sky); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input { color: inherit; font: inherit; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--nebruma-sky); outline-offset: 3px; }
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.wrap { width: min(1120px, 91%); margin-inline: auto; }
 
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--nebruma-base) 82%, transparent);
-      border-bottom: 1px solid var(--nebruma-surface1);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 16px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      color: var(--nebruma-bright);
-    }
-    .brand:hover { text-decoration: none; }
-    .brand svg { width: 28px; height: 30px; display: block; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 0.92rem;
-    }
-    .nav-links a { color: var(--nebruma-subtext); font-weight: 500; }
-    .nav-links a:hover { color: var(--nebruma-bright); text-decoration: none; }
+/* The clouds scroll away. A quieter field of stars remains behind the tools. */
+.sky, #stars, body::before, body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  content: "";
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 2% 55%, color-mix(in srgb, var(--nebruma-ion) 13%, transparent), transparent 49%),
+    radial-gradient(ellipse at 100% 20%, color-mix(in srgb, var(--nebruma-nebula) 14%, transparent), transparent 46%),
+    linear-gradient(var(--sky), var(--nebruma-base));
+}
+body::after {
+  content: "";
+  z-index: -2;
+  top: auto;
+  height: 50vw;
+  background: var(--scene) center bottom / 100% auto no-repeat;
+  mask-image: linear-gradient(transparent 56%, black 97%);
+  opacity: .21;
+}
+.sky {
+  position: absolute;
+  bottom: auto;
+  overflow: hidden;
+  padding-top: 4px;
+  mask-image: linear-gradient(transparent, black 14%, black 70%, transparent);
+}
+.vista {
+  width: 108%;
+  margin-left: -4%;
+  aspect-ratio: 2;
+  background: var(--scene) center / cover no-repeat;
+}
 
-    .mode-switch {
-      display: inline-flex;
-      background: var(--nebruma-surface0);
-      border: 1px solid var(--nebruma-surface2);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-    }
-    .mode-switch button {
-      border: 0;
-      background: transparent;
-      color: var(--nebruma-subtext);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 140ms ease, color 140ms ease;
-    }
-    .mode-switch button[aria-pressed="true"] {
-      background: var(--nebruma-nebula);
-      color: var(--nebruma-crust);
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--sky) 77%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.nav {
+  width: min(1260px, 90%);
+  height: var(--bar-height);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+.brand, .nav-links, .github, .settings, .mode-switch, .mode-switch button, #motion {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  width: fit-content;
+  gap: 10px;
+  font: 700 1.45rem var(--display);
+  letter-spacing: -.05em;
+  color: var(--nebruma-bright);
+}
+.brand img { filter: drop-shadow(0 0 10px #b362fc55); }
+.nav-links { gap: clamp(20px, 2.6vw, 40px); font-size: .94rem; font-weight: 500; }
+.nav-links a { color: var(--secondary); transition: color .2s; }
+.nav a:hover { color: var(--nebruma-bright); text-decoration: none; }
+.github { gap: 7px; }
+.github svg:last-child { width: 14px; opacity: .8; }
+.settings { gap: 10px; justify-self: end; }
+.mode-switch, #motion {
+  border-radius: 30px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  padding: 3px;
+  color: var(--secondary);
+}
+.mode-switch button {
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  gap: 6px;
+  padding: 0 12px;
+  border-radius: inherit;
+  font-size: .83rem;
+  font-weight: 550;
+  height: 30px;
+}
+.mode-switch svg { width: 16px; }
+.mode-switch button[aria-pressed="true"] {
+  color: var(--nebruma-bright);
+  background: color-mix(in srgb, var(--nebruma-lavender) 22%, var(--nebruma-mantle));
+}
+.mode-switch button[aria-pressed="true"] svg { color: var(--nebruma-lavender); }
+#motion { justify-content: center; width: 38px; height: 38px; }
+#motion svg { width: 16px; stroke-width: 2.5; }
+#motion:hover, .mode-switch button:hover { color: var(--nebruma-bright); border-color: var(--nebruma-lavender); }
+.play, [data-paused] .pause { display: none; }
+[data-paused] .play { display: block; }
 
-    /* Hero */
-    .hero {
-      padding: 64px 0 48px;
-      text-align: center;
-    }
-    .hero-emblem {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-    .hero-emblem::before {
-      content: "";
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--nebruma-nebula) 34%, transparent), color-mix(in srgb, var(--nebruma-nova) 14%, transparent) 55%, transparent 72%);
-      filter: blur(18px);
-      z-index: -1;
-    }
-    .hero-emblem svg { width: 112px; height: auto; display: block; }
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      color: var(--nebruma-bright);
-    }
-    .hero p.lead {
-      max-width: 620px;
-      margin: 16px auto 28px;
-      font-size: 1.12rem;
-      color: var(--nebruma-subtext);
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 40px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      border: 1px solid var(--nebruma-surface2);
-      background: var(--nebruma-surface0);
-      color: var(--nebruma-text);
-      cursor: pointer;
-      transition: transform 120ms ease, border-color 140ms ease, background 140ms ease;
-    }
-    .btn:hover { text-decoration: none; border-color: var(--nebruma-nebula); transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--nebruma-nebula);
-      border-color: var(--nebruma-nebula);
-      color: var(--nebruma-crust);
-    }
-    .btn-primary:hover { filter: brightness(1.06); color: var(--nebruma-crust); }
+/* Title and orbit */
+.hero { text-align: center; padding: clamp(64px, 6vw, 110px) 0 90px; }
+h1 {
+  margin: 0;
+  color: var(--nebruma-bright);
+  font: 600 clamp(2.4rem, 4.65vw, 5rem)/1.06 var(--display);
+  letter-spacing: -.061em;
+}
+.universe {
+  display: block;
+  width: fit-content;
+  position: relative;
+  margin: 0 auto;
+  font-size: 1.98em;
+  line-height: .99;
+  font-weight: 700;
+  letter-spacing: -.075em;
+}
+.universe > span {
+  position: relative;
+  padding: 0 .075em 0 .02em;
+  background: var(--heading);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.orbit {
+  position: absolute;
+  width: 132%;
+  height: auto;
+  left: -16%;
+  top: 58%;
+  transform: translateY(-50%);
+  overflow: visible;
+}
+.glint {
+  fill: var(--nebruma-bright);
+  stroke: none;
+  filter: drop-shadow(0 0 5px var(--nebruma-sky));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.glint:last-child { filter: drop-shadow(0 0 6px var(--nebruma-pink)); }
+.lead {
+  max-width: min(530px, 54vw);
+  margin: 32px auto 28px;
+  font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+  line-height: 1.55;
+  color: var(--secondary);
+  text-wrap: balance;
+}
+.hero-actions { display: flex; justify-content: center; gap: 14px; margin-bottom: clamp(46px, 4.3vw, 80px); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 23px;
+  border-radius: 13px;
+  font-size: .97rem;
+  font-weight: 600;
+  line-height: 1.5;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--nebruma-bright);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 8px 18px var(--shadow);
+  transition: transform .24s, border-color .2s, box-shadow .25s;
+}
+.btn-primary {
+  background: linear-gradient(110deg, #bba8ff, #dfa4ff 58%, #ffafd8);
+  color: #1a0c2b;
+  border-color: #e6cbff88;
+  box-shadow: 0 3px 22px #b77dff45, inset 0 1px 0 #fff5;
+}
+[data-nebruma="light"] .btn-primary { background: linear-gradient(120deg, #6741c8, #941aab); color: white; }
+.btn:hover { text-decoration: none; border-color: var(--nebruma-lavender); box-shadow: 0 5px 30px #ac70f453; }
 
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 36px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--nebruma-mantle);
-      border: 1px solid var(--nebruma-surface1);
-      font-size: 0.8rem;
-      color: var(--nebruma-subtext);
-    }
-    .badge .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+/* Live editor. The code always uses the unmodified theme base. */
+.editor-frame {
+  position: relative;
+  max-width: 920px;
+  margin-inline: auto;
+  text-align: left;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--nebruma-base) 0 0) padding-box,
+    linear-gradient(122deg, #83deffcc, #998cff99 24%, #938cff55 43%, #fa9acbbb 85%, #fbaf9099) border-box;
+  box-shadow: 0 30px 75px -10px var(--shadow), -22px -12px 70px -32px #7767ff6b, 22px -12px 70px -32px #df65ff52;
+}
+.editor-bar {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: color-mix(in srgb, var(--nebruma-surface0) 88%, var(--nebruma-lavender) 6%);
+  border-bottom: 1px solid var(--nebruma-surface2);
+}
+.traffic { display: flex; gap: 7px; margin-right: 22px; }
+.traffic span { width: 11px; height: 11px; border-radius: 50%; }
+.tabs { display: flex; }
+.tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-right: 1px solid var(--nebruma-surface2);
+  background: transparent;
+  color: var(--nebruma-subtext);
+  font-size: .83rem;
+  padding: 0 18px;
+  height: 52px;
+  outline-offset: -4px;
+}
+.tabs button:first-child { border-left: 1px solid var(--nebruma-surface2); }
+.tabs button:hover { color: var(--nebruma-bright); }
+.tabs button[aria-selected="true"] {
+  background: var(--nebruma-base);
+  box-shadow: inset 0 2px var(--nebruma-lavender), 0 1px var(--nebruma-base);
+  color: var(--nebruma-bright);
+}
+.tabs svg { width: 16px; height: 16px; }
+.ts-icon {
+  font: 700 10px/15px Arial, sans-serif;
+  padding: 1px 1px 0 2px;
+  color: var(--nebruma-crust);
+  background: var(--nebruma-sky);
+  border-radius: 2px;
+}
+.rs-icon { color: var(--nebruma-flare); }
+.py-icon { stroke: none; }
+.diff-icon { color: var(--nebruma-mint); stroke-width: 2.5; }
+#preview-flavour-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: .78rem;
+  color: var(--nebruma-subtext);
+}
+#preview-flavour-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--nebruma-nebula);
+  border-radius: 50%;
+  box-shadow: 0 0 9px var(--nebruma-nebula);
+}
+.editor-content { display: flex; }
+.editor-body {
+  flex: 1;
+  padding: 20px 0;
+  overflow-x: auto;
+  font-size: .94rem;
+  line-height: 1.7;
+  outline-offset: -3px;
+}
+.code-line {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  padding: 0 20px 0 10px;
+  min-width: max-content;
+}
+.code-line.active { background: var(--nebruma-surface0); }
+.ln { text-align: right; padding-right: 20px; color: var(--nebruma-ui-line_nr); user-select: none; }
+.active .ln { color: var(--nebruma-ui-line_nr_active); font-weight: 600; }
+.src { white-space: pre; }
+.editor-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 16px;
+  background: var(--nebruma-mantle);
+  border-top: 1px solid var(--nebruma-surface1);
+  font-size: .76rem;
+  color: var(--nebruma-subtext);
+}
+.mode-pill {
+  background: var(--nebruma-nebula);
+  color: var(--nebruma-crust);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 10px;
+  letter-spacing: .04em;
+}
 
-    /* Editor preview window */
-    .editor-frame {
-      text-align: left;
-      background: var(--nebruma-mantle);
-      border: 1px solid var(--nebruma-surface2);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
-    }
-    .editor-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 16px;
-      background: var(--nebruma-crust);
-      border-bottom: 1px solid var(--nebruma-surface1);
-      flex-wrap: wrap;
-    }
-    .traffic { display: flex; gap: 7px; }
-    .traffic span { width: 11px; height: 11px; border-radius: 50%; display: block; }
-    .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-    .tabs button {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--nebruma-subtext);
-      font-size: 0.82rem;
-      font-family: inherit;
-      padding: 5px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .tabs button[aria-selected="true"] {
-      background: var(--nebruma-surface0);
-      border-color: var(--nebruma-surface2);
-      color: var(--nebruma-bright);
-    }
-    .editor-body {
-      background: var(--nebruma-base);
-      padding: 18px 0;
-      overflow-x: auto;
-      font-size: 0.9rem;
-      line-height: 1.65;
-    }
-    .code-line {
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      padding: 0 20px 0 8px;
-    }
-    .code-line.active { background: var(--nebruma-surface0); }
-    .code-line .ln {
-      text-align: right;
-      padding-right: 16px;
-      color: var(--nebruma-ui-line_nr);
-      user-select: none;
-    }
-    .code-line.active .ln { color: var(--nebruma-ui-line_nr_active); font-weight: 600; }
-    .code-line .src { white-space: pre; }
-    .editor-status {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 16px;
-      background: var(--nebruma-crust);
-      border-top: 1px solid var(--nebruma-surface1);
-      font-size: 0.78rem;
-      color: var(--nebruma-subtext);
-    }
-    .mode-pill {
-      background: var(--nebruma-nebula);
-      color: var(--nebruma-crust);
-      font-weight: 700;
-      padding: 1px 8px;
-      border-radius: 4px;
-      margin-right: 10px;
-      letter-spacing: 0.04em;
-    }
+/* The orbit.ts diagram uses the sample's radii and Nebruma colours.
+   The illuminated side of each sphere faces the central star as it turns. */
+.solar-system {
+  flex: none;
+  width: 40%;
+  position: relative;
+  border-left: 1px solid var(--nebruma-surface2);
+  background:
+    radial-gradient(circle, #ffae631f, transparent 38%),
+    radial-gradient(circle, #a685ff14, transparent 72%);
+}
+.sun, .planet {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.sun {
+  width: 38px;
+  background: radial-gradient(circle at 45% 45%, #ffffe3 5%, #ffdc92 46%, #ff904d 78%);
+  box-shadow: inset 0 0 4px #fff3d3, 0 0 10px #ffbd71, 0 0 35px #ff9845ab, 0 0 62px #ff673e73;
+}
+.planet {
+  width: 100px;
+  color: var(--nebruma-sky);
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  animation: revolve 14s -8s linear infinite paused;
+}
+.planet:nth-child(3) {
+  width: 160px;
+  color: var(--nebruma-plasma);
+  animation-duration: 28s;
+  animation-delay: -25s;
+}
+.planet:nth-child(4) {
+  width: 228px;
+  max-width: calc(100% - 32px);
+  color: var(--nebruma-comet);
+  animation-duration: 48s;
+  animation-delay: -17s;
+}
+.planet::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 12% 45%, #f9f8ff, currentColor 32%, #231840 85%);
+  box-shadow: 0 0 12px color-mix(in srgb, currentColor 50%, transparent);
+}
+.planet:nth-child(3)::after { width: 24px; }
+.planet:nth-child(4)::after { width: 19px; }
 
-    /* Syntax token classes mapped strictly to Nebruma roles */
-    .tk-kw { color: var(--nebruma-syntax-keyword); font-style: italic; }
-    .tk-ctl { color: var(--nebruma-syntax-control); }
-    .tk-flw { color: var(--nebruma-syntax-flow); }
-    .tk-exc { color: var(--nebruma-syntax-exception); }
-    .tk-fn { color: var(--nebruma-syntax-function); }
-    .tk-ty { color: var(--nebruma-syntax-type); }
-    .tk-pm { color: var(--nebruma-syntax-param); font-style: italic; }
-    .tk-st { color: var(--nebruma-syntax-string); }
-    .tk-es { color: var(--nebruma-syntax-escape); }
-    .tk-nu { color: var(--nebruma-syntax-number); }
-    .tk-pr { color: var(--nebruma-syntax-property); }
-    .tk-bi { color: var(--nebruma-syntax-builtin); }
-    .tk-op { color: var(--nebruma-syntax-operator); }
-    .tk-pu { color: var(--nebruma-syntax-punct); }
-    .tk-cm { color: var(--nebruma-syntax-comment); font-style: italic; }
-    .tk-va { color: var(--nebruma-syntax-variable); }
-    .tk-mt { color: var(--nebruma-syntax-meta); }
-    .tk-add { color: var(--nebruma-state-added); }
-    .tk-del { color: var(--nebruma-state-removed); }
-    .tk-sel { background: var(--nebruma-sel); border-radius: 3px; padding: 0 2px; }
+/* Syntax token classes mapped strictly to Nebruma roles */
+.tk-kw { color: var(--nebruma-syntax-keyword); font-style: italic; }
+.tk-ctl { color: var(--nebruma-syntax-control); }
+.tk-flw { color: var(--nebruma-syntax-flow); }
+.tk-exc { color: var(--nebruma-syntax-exception); }
+.tk-fn { color: var(--nebruma-syntax-function); }
+.tk-ty { color: var(--nebruma-syntax-type); }
+.tk-pm { color: var(--nebruma-syntax-param); font-style: italic; }
+.tk-st { color: var(--nebruma-syntax-string); }
+.tk-es { color: var(--nebruma-syntax-escape); }
+.tk-nu { color: var(--nebruma-syntax-number); }
+.tk-pr { color: var(--nebruma-syntax-property); }
+.tk-bi { color: var(--nebruma-syntax-builtin); }
+.tk-op { color: var(--nebruma-syntax-operator); }
+.tk-pu { color: var(--nebruma-syntax-punct); }
+.tk-cm { color: var(--nebruma-syntax-comment); font-style: italic; }
+.tk-va { color: var(--nebruma-syntax-variable); }
+.tk-mt { color: var(--nebruma-syntax-meta); }
+.tk-add { color: var(--nebruma-state-added); }
+.tk-del { color: var(--nebruma-state-removed); }
+.tk-sel { background: var(--nebruma-sel); border-radius: 3px; padding: 0 2px; }
 
-    /* Sections */
-    section { padding: 56px 0; border-top: 1px solid var(--nebruma-surface1); }
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 1.7rem;
-      letter-spacing: -0.03em;
-      color: var(--nebruma-bright);
-    }
-    .section-head p { margin: 6px 0 0; color: var(--nebruma-subtext); max-width: 620px; }
+/* Palette and installation directory */
+section {
+  position: relative;
+  padding: 56px 0 84px;
+  border-top: 1px solid var(--line);
+}
+section::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 22px;
+  top: -11px;
+  left: calc(50% - 9px);
+  background: var(--heading);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.section-head { margin: 0 0 32px; }
+.section-head h2 {
+  margin: 0;
+  font: 650 clamp(2rem, 3.2vw, 2.85rem)/1.12 var(--display);
+  letter-spacing: -.055em;
+  color: var(--nebruma-bright);
+}
+.section-head p { margin: 12px 0 0; color: var(--secondary); max-width: 680px; }
+.section-head code { font-size: .92em; color: var(--nebruma-lavender); }
+.swatch-group-label {
+  font: 600 .8rem var(--display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin: 32px 0 12px;
+}
+.swatch-grid, .ports-grid, .ansi-strip { display: grid; gap: 14px; }
+.swatch-grid { grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr)); }
+.swatch, .port-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: color-mix(in srgb, var(--nebruma-base) 90%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px -16px var(--shadow);
+  transition: transform .36s ease-out, border-color .25s, box-shadow .25s;
+}
+.swatch {
+  padding: 10px;
+  gap: 9px;
+  justify-content: flex-start;
+}
+.swatch-chip {
+  height: 60px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--nebruma-text) 12%, transparent);
+  background: var(--ink);
+}
+.swatch-top, .swatch-meta, .port-head, .port-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: baseline;
+}
+.swatch-name { font: 650 .95rem var(--display); color: var(--nebruma-bright); }
+.swatch-hex { font-size: .77rem; color: var(--nebruma-subtext); }
+.swatch-meta {
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  line-height: 1.4;
+  font-size: .75rem;
+  color: var(--nebruma-subtext);
+}
+.ratio-pill {
+  margin-top: auto;
+  border-radius: 5px;
+  background: var(--nebruma-surface0);
+  font-weight: 600;
+  padding: 2px 5px;
+  font-size: .71rem;
+}
+.ratio-pill.aa { color: var(--nebruma-mint); }
+.ansi-strip { grid-template-columns: repeat(8, 1fr); gap: 8px; }
+.ansi-cell {
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-size: .8rem;
+  font-weight: 700;
+  transition: transform .25s;
+}
 
-    /* Palette swatches */
-    .swatch-group-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--nebruma-overlay1);
-      margin: 22px 0 10px;
-      font-weight: 700;
-    }
-    .swatch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 10px;
-    }
-    .swatch {
-      background: var(--nebruma-mantle);
-      border: 1px solid var(--nebruma-surface1);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
-      color: inherit;
-      transition: border-color 120ms ease, transform 120ms ease;
-    }
-    .swatch:hover { border-color: var(--nebruma-nebula); transform: translateY(-1px); }
-    .swatch-chip {
-      height: 44px;
-      border-radius: 7px;
-      border: 1px solid color-mix(in srgb, var(--nebruma-text) 12%, transparent);
-    }
-    .swatch-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
-    .swatch-name { font-weight: 600; font-size: 0.88rem; color: var(--nebruma-bright); }
-    .swatch-hex { font-size: 0.78rem; color: var(--nebruma-subtext); }
-    .swatch-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--nebruma-comment); }
-    .ratio-pill {
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--nebruma-surface0);
-      color: var(--nebruma-subtext);
-      font-weight: 600;
-    }
-    .ratio-pill.aa { color: var(--nebruma-mint); }
+.port-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.filter-pills button, .search-input {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--secondary);
+  padding: 8px 15px;
+  border-radius: 22px;
+  font-size: .88rem;
+  font-weight: 550;
+}
+.filter-pills button[aria-pressed="true"], .filter-pills button:hover {
+  background: var(--nebruma-sel);
+  border-color: var(--nebruma-lavender);
+  color: var(--nebruma-bright);
+}
+.search-input { border-radius: 10px; min-width: 230px; color: var(--nebruma-text); }
+.search-input::placeholder { color: var(--nebruma-subtext); }
+.ports-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 18px; }
+.port-card {
+  --ink: var(--nebruma-lavender);
+  padding: 22px;
+  gap: 12px;
+  background:
+    linear-gradient(128deg, color-mix(in srgb, var(--ink) 8%, transparent), transparent 70%),
+    color-mix(in srgb, var(--nebruma-base) 90%, transparent);
+}
+.port-card[data-cat="terminals"] { --ink: var(--nebruma-comet); }
+.port-card[data-cat="tools"] { --ink: var(--nebruma-pink); }
+.port-card[data-cat="core"] { --ink: var(--nebruma-nova); }
+.port-head h3 {
+  margin: 0;
+  font: 650 1.18rem/1.35 var(--display);
+  color: var(--nebruma-bright);
+  letter-spacing: -.035em;
+}
+.port-format { font-size: .74rem; color: var(--ink); }
+.port-card p { margin: 0; font-size: .9rem; color: var(--secondary); }
+.port-card details { margin-top: auto; }
+.port-card summary { font-size: .86rem; font-weight: 600; color: var(--ink); user-select: none; }
+.port-code {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: var(--nebruma-mantle);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .78rem;
+  overflow-x: auto;
+}
+.port-foot {
+  font-size: .8rem;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--nebruma-subtext);
+}
+.port-foot .mono { font-size: .75rem; }
+footer {
+  padding: 30px 0 56px;
+  border-top: 1px solid var(--line);
+  color: var(--nebruma-subtext);
+  font-size: .86rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 6;
+  background: var(--nebruma-surface1);
+  color: var(--nebruma-bright);
+  border: 1px solid var(--nebruma-nebula);
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: .84rem;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .16s, transform .16s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+:is(.swatch, .port-card):is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--ink) 70%, var(--nebruma-text));
+  box-shadow: 0 18px 24px -16px var(--shadow), 0 0 35px -10px color-mix(in srgb, var(--ink) 36%, transparent);
+}
 
-    /* ANSI strip */
-    .ansi-strip {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .ansi-cell {
-      height: 36px;
-      border-radius: 7px;
-      border: 1px solid color-mix(in srgb, var(--nebruma-text) 14%, transparent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+/* Opt into motion only after checking the visitor's preference. */
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes revolve { to { transform: rotate(1turn); } }
+@keyframes drift { 50% { translate: 0 -4px; } }
+@keyframes pulse { 50% { transform: scale(.65) rotate(12deg); opacity: .7; } }
+[data-motion] { scroll-behavior: smooth; }
+.editor-frame { animation: float 7s ease-in-out infinite paused; }
+.glint { animation: pulse 4.2s ease-in-out infinite paused; }
+.glint:last-child { animation-delay: -2s; }
+.port-card { animation: drift 7s ease-in-out infinite paused; }
+.port-card:nth-child(3n + 2) { animation-delay: -2.3s; }
+.port-card:nth-child(3n) { animation-delay: -4.6s; }
+[data-motion] .editor-frame:not(:hover, :focus-within),
+[data-motion] .planet, [data-motion] .glint,
+[data-motion] .port-card.in-view:not(:hover, :focus-within, :has(details[open])) { animation-play-state: running; }
+/* Keep type on whole pixels on low-density screens, including when paused. */
+@media (max-resolution: 1dppx) {
+  .editor-frame { animation-timing-function: steps(8); }
+  .port-card { animation-timing-function: steps(4); }
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-motion] .btn:hover { transform: translateY(-3px); }
+  [data-motion] .ansi-cell:hover { transform: translateY(-4px); }
+  [data-motion] :is(.swatch, .port-card):hover:not(:focus-within, :has(details[open])) {
+    transform: translateY(-6px) perspective(800px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
 
-    /* Ports directory */
-    .port-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-    }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .filter-pills button {
-      border: 1px solid var(--nebruma-surface2);
-      background: var(--nebruma-mantle);
-      color: var(--nebruma-subtext);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-pills button[aria-pressed="true"] {
-      background: var(--nebruma-sel);
-      border-color: var(--nebruma-nebula);
-      color: var(--nebruma-bright);
-    }
-    .search-input {
-      background: var(--nebruma-mantle);
-      border: 1px solid var(--nebruma-surface2);
-      border-radius: 9px;
-      color: var(--nebruma-text);
-      padding: 7px 12px;
-      font-size: 0.88rem;
-      min-width: 220px;
-    }
-    .search-input::placeholder { color: var(--nebruma-overlay1); }
-    .ports-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
-    }
-    .port-card {
-      background: var(--nebruma-mantle);
-      border: 1px solid var(--nebruma-surface1);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: border-color 140ms ease;
-    }
-    .port-card:hover { border-color: var(--nebruma-surface2); }
-    .port-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .port-head h3 { margin: 0; font-size: 1.02rem; color: var(--nebruma-bright); }
-    .port-format {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--nebruma-surface0);
-      color: var(--nebruma-lavender);
-      border: 1px solid var(--nebruma-surface1);
-      white-space: nowrap;
-    }
-    .port-card p { margin: 0; font-size: 0.86rem; color: var(--nebruma-subtext); }
-    .port-card details { margin-top: auto; }
-    .port-card summary {
-      cursor: pointer;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--nebruma-comet);
-      user-select: none;
-    }
-    .port-code {
-      margin: 10px 0 0;
-      padding: 10px 12px;
-      background: var(--nebruma-crust);
-      border: 1px solid var(--nebruma-surface1);
-      border-radius: 8px;
-      font-size: 0.78rem;
-      overflow-x: auto;
-      color: var(--nebruma-text);
-    }
-    .port-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      padding-top: 6px;
-      border-top: 1px solid var(--nebruma-surface1);
-    }
+@media (max-width: 1030px) {
+  .nav { width: 94%; }
+  .mode-switch button { width: 34px; padding: 0; }
+  .mode-switch span { display: none; }
+  .tabs button { padding: 0 12px; }
+  .sky { padding-top: 16px; }
+  .code-line {
+    min-width: 0;
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding-right: 10px;
+  }
+  .src { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2ch; text-indent: -2ch; }
+}
+@media (max-width: 820px) {
+  :root { --bar-height: 66px; }
+  .brand { font-size: 1.24rem; gap: 7px; }
+  .brand img { width: 30px; height: auto; }
+  .nav { display: flex; justify-content: space-between; gap: 12px; }
+  .nav-links { gap: 16px; font-size: .85rem; }
+  .lead { max-width: 465px; }
+  #preview-flavour-label { display: none; }
+  .editor-bar { padding: 0 14px; }
+  .editor-body { font-size: .83rem; }
+  .tabs button { height: 46px; }
+  .sky { padding-top: 35px; }
+  .search-input { width: 100%; }
+  .ansi-strip { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 760px) {
+  /* Position the rings above the title when they no longer fit beside it. */
+  .sky { padding-top: 54px; }
+  .vista { width: 110%; margin-left: -5%; }
+  .hero { padding: calc(29vw + 10px) 0 60px; }
+  h1 { font-size: clamp(1.9rem, 8.6vw, 3.3rem); }
+  .universe { font-size: 1.94em; }
+  .lead { max-width: 410px; margin: 24px auto; font-size: 1rem; }
+}
+@media (max-width: 680px) {
+  .nav { width: 92%; }
+  .nav-links { margin-left: auto; }
+  .nav-links a:not(.github), .github svg:last-child, .traffic { display: none; }
+  .github { font-size: 0; gap: 0; padding: 6px; }
+  .github svg { width: 20px; height: 20px; }
+  .hero-actions { gap: 10px; margin-bottom: 38px; }
+  .btn { padding: 12px 14px; gap: 6px; font-size: .88rem; border-radius: 11px; }
+  .editor-frame { border-radius: 13px; }
+  .editor-bar { padding: 0; }
+  .tabs { width: 100%; }
+  .tabs button { flex: 1 0 auto; justify-content: center; padding: 0 4px; font-size: .71rem; gap: 5px; }
+  .tabs button:first-child { border-left: none; }
+  .tabs button:last-child { border-right: none; }
+  .editor-body { font-size: min(.78rem, 3.28vw); padding: 14px 0; }
+  .solar-system { display: none; }
+  .code-line { grid-template-columns: 32px minmax(0, 1fr); padding-left: 2px; }
+  .ln { padding-right: 12px; }
+  .editor-status { font-size: .7rem; }
+  .editor-status div:last-child { display: none; }
+  section { padding: 40px 0 58px; }
+  .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .section-head p { font-size: .94rem; }
+  .port-card { padding: 18px; }
+}
+@media (max-width: 500px) {
+  .lead { max-width: 340px; }
+  .tabs button { flex-direction: column; height: 60px; gap: 4px; }
+  .filter-pills button { padding: 6px 12px; font-size: .8rem; }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 1.08rem; }
+  .nav, .settings { gap: 6px; }
+  .btn { padding: 11px 9px; gap: 4px; font-size: .81rem; }
+  .tabs button { font-size: .65rem; }
+  .swatch { padding: 8px; }
+}
+@media (max-width: 350px) {
+  .btn svg { display: none; }
+}
 
-    footer {
-      padding: 36px 0 56px;
-      border-top: 1px solid var(--nebruma-surface1);
-      color: var(--nebruma-comment);
-      font-size: 0.86rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--nebruma-surface1);
-      color: var(--nebruma-bright);
-      border: 1px solid var(--nebruma-nebula);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition: opacity 160ms ease, transform 160ms ease;
-      z-index: 60;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .ansi-strip { grid-template-columns: repeat(4, 1fr); }
-    }
   </style>
 </head>
 <body>
-  <div class="nebula-bg" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true">
+    <div class="vista"></div>
+  </div>
+  <canvas id="stars" aria-hidden="true"></canvas>
 
   <header>
     <div class="wrap nav">
       <a class="brand" href="#">
-        <svg xmlns="http://www.w3.org/2000/svg" width="896" height="953" viewBox="-4 0 408 434" role="img" aria-hidden="true">
-  <title id="nav-title">Nebruma arches</title>
-  <desc id="nav-desc">Three pink and violet arches rise from indigo mist. Gold light pools along the tallest arch.</desc>
-  <defs>
-    <linearGradient id="rim" x2="0" y2="1">
-      <stop stop-color="#f164b7"/><stop offset=".45" stop-color="#da61bf"/><stop offset=".86" stop-color="#7767d8"/><stop offset="1" stop-color="#393264"/>
-    </linearGradient>
-    <linearGradient id="wall" x2=".12" y2="1">
-      <stop stop-color="#ab4baf"/><stop offset=".50" stop-color="#7947a9"/><stop offset=".9" stop-color="#5655b9"/><stop offset="1" stop-color="#31295f"/>
-    </linearGradient>
-    <linearGradient id="shadow" x2="0" y2="1">
-      <stop stop-color="#70378f"/><stop offset=".52" stop-color="#51318c"/><stop offset="1" stop-color="#403784"/>
-    </linearGradient>
-    <linearGradient id="glow" x2=".1" y2="1">
-      <stop stop-color="#a44aa8"/><stop offset=".32" stop-color="#f481a2"/><stop offset=".71" stop-color="#ffac84"/><stop offset=".93" stop-color="#ffdf91"/><stop offset="1" stop-color="#ffc38b"/>
-    </linearGradient>
-    <linearGradient id="mist" x2="0" y2="1">
-      <stop stop-color="#544992"/><stop offset="1" stop-color="#1a1339"/>
-    </linearGradient>
-    <path id="side" d="M0 155V28C0 13 14 0 30 0c19 0 32 15 32 33v122H46V35c0-9-6-15-16-15-8 0-17 5-20 13v122Z"/>
-    <clipPath id="side-clip"><use href="#side"/></clipPath>
-    <g id="side-lit" clip-path="url(#side-clip)">
-      <use href="#side" fill="url(#rim)"/>
-      <path fill="url(#wall)" d="M3 157V32C3 20 16 6 30 6c17 0 29 13 29 30v121Z"/>
-      <path fill="url(#shadow)" d="M6 156V36C6 23 18 11 31 11c15 0 25 12 25 27v118Z"/>
-      <path fill="#42317d" d="M9 156V38c0-13 9-22 21-22 14 0 22 10 22 23v117Z"/>
-    </g>
-    <path id="high" d="M136 375V80c0-31 31-59 65-59 44 0 78 35 78 81v233c-3 15-15 19-28 15-14-4-22-16-22-32V103C229 81 210 64 188 64S147 79 147 99V375Z"/>
-    <clipPath id="high-clip"><use href="#high"/></clipPath>
-    <clipPath id="pillar-base"><rect width="400" height="372"/></clipPath>
-  </defs>
-  <g clip-path="url(#pillar-base)">
-  <g transform="translate(41 145) scale(1.86)">
-    <path fill="#1c153b" d="M0 155V28C0 13 14 0 30 0c19 0 32 15 32 33v122Z"/>
-    <use href="#side-lit"/>
-  </g>
-  <path fill="#1c153b" d="M136 389V80c0-31 31-59 65-59 44 0 78 35 78 81v251l-51 36Z"/>
-  <path fill="#1c153b" d="M192 61c25 0 39 17 39 42v230l-15-11V103c0-20-9-35-24-42Z"/>
-  <g clip-path="url(#high-clip)">
-    <use href="#high" fill="url(#rim)"/>
-    <path fill="url(#wall)" d="M140 380V86C140 57 170 35 201 35c40 0 73 32 73 69v253h-50V104C224 84 207 70 188 70S153 83 153 101v279Z"/>
-    <path fill="url(#shadow)" d="M143 380V92C143 67 172 46 204 46c33 0 62 27 62 65v68c-1 24-11 38-23 43-8 4-14-4-19-13V104C224 84 207 70 188 70S153 83 153 101v279Z"/>
-    <path fill="#42317d" d="M145 380V96C145 73 171 54 202 54c30 0 53 24 53 56v54c0 21-13 28-31 20V104C224 84 207 70 188 70S153 83 153 101v279Z"/>
-    <path fill="url(#glow)" d="M228 165c9 20 29 24 42 5 6-9 10-22 13-38v162c-2 14-10 24-22 24-19 0-33-14-33-34Z"/>
-  </g>
-  <g transform="translate(260 199) scale(1.65)">
-    <path fill="#1c153b" d="M0 155V28C0 13 14 0 30 0c19 0 32 15 32 33v122Z"/>
-    <use href="#side-lit"/>
-  </g>
-  </g>
-  <path fill="url(#mist)" d="M12 372c0-11 13-19 28-17 8-17 23-25 40-22 16 2 28 12 35 25 12-10 26-11 39-5 6-23 23-37 46-37 20 0 38 12 46 32 12-7 26-6 36 2 10-14 25-19 41-16 17 3 28 13 34 27 17-5 31 3 31 16 0 14-16 23-35 20-10 10-30 13-47 7-14 8-34 9-51 3-17 9-39 10-59 3-19 7-39 5-54-3-18 6-37 4-50-4-17 5-33 2-44-7-21 2-36-8-36-24Z"/>
-</svg>
-
-        <span>Nebruma</span>
+        <img src="logo.svg" width="36" height="38" alt="" />
+        Nebruma
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#preview">Preview</a>
         <a href="#palette">Palette</a>
-        <a href="#ports">Ports (34)</a>
-        <a href="https://github.com/nebruma">GitHub</a>
+        <a href="#ports">Ports</a>
+        <a href="https://github.com/nebruma" class="github">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.26 3.4.96.1-.75.4-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.3 1.2-3.11-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0C17.2 5.19 18.18 5.5 18.18 5.5c.64 1.6.24 2.78.12 3.07.74.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+          GitHub
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
       </nav>
-      <div class="mode-switch" role="group" aria-label="Theme mode">
-        <button type="button" data-set-mode="dark" aria-pressed="true">Dark</button>
-        <button type="button" data-set-mode="light" aria-pressed="false">Light</button>
+      <div class="settings">
+        <div class="mode-switch" role="group" aria-label="Theme mode">
+          <button type="button" data-set-mode="dark" aria-pressed="true" aria-label="Dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><span>Dark</span>
+          </button>
+          <button type="button" data-set-mode="light" aria-pressed="false" aria-label="Light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg><span>Light</span>
+          </button>
+        </div>
+        <button id="motion" type="button" aria-label="Pause animations" title="Pause animations">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="M7 5v14l11-7Z"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="hero" id="preview">
-      <div class="hero-emblem">
-        <svg xmlns="http://www.w3.org/2000/svg" width="896" height="953" viewBox="-4 0 408 434" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">Nebruma arches</title>
-  <desc id="hero-desc">Three pink and violet arches rise from indigo mist. Gold light pools along the tallest arch.</desc>
-  <defs>
-    <linearGradient id="hero-rim" x2="0" y2="1">
-      <stop stop-color="#f164b7"/><stop offset=".45" stop-color="#da61bf"/><stop offset=".86" stop-color="#7767d8"/><stop offset="1" stop-color="#393264"/>
-    </linearGradient>
-    <linearGradient id="hero-wall" x2=".12" y2="1">
-      <stop stop-color="#ab4baf"/><stop offset=".50" stop-color="#7947a9"/><stop offset=".9" stop-color="#5655b9"/><stop offset="1" stop-color="#31295f"/>
-    </linearGradient>
-    <linearGradient id="hero-shadow" x2="0" y2="1">
-      <stop stop-color="#70378f"/><stop offset=".52" stop-color="#51318c"/><stop offset="1" stop-color="#403784"/>
-    </linearGradient>
-    <linearGradient id="hero-glow" x2=".1" y2="1">
-      <stop stop-color="#a44aa8"/><stop offset=".32" stop-color="#f481a2"/><stop offset=".71" stop-color="#ffac84"/><stop offset=".93" stop-color="#ffdf91"/><stop offset="1" stop-color="#ffc38b"/>
-    </linearGradient>
-    <linearGradient id="hero-mist" x2="0" y2="1">
-      <stop stop-color="#544992"/><stop offset="1" stop-color="#1a1339"/>
-    </linearGradient>
-    <path id="hero-side" d="M0 155V28C0 13 14 0 30 0c19 0 32 15 32 33v122H46V35c0-9-6-15-16-15-8 0-17 5-20 13v122Z"/>
-    <clipPath id="hero-side-clip"><use href="#hero-side"/></clipPath>
-    <g id="hero-side-lit" clip-path="url(#hero-side-clip)">
-      <use href="#hero-side" fill="url(#hero-rim)"/>
-      <path fill="url(#hero-wall)" d="M3 157V32C3 20 16 6 30 6c17 0 29 13 29 30v121Z"/>
-      <path fill="url(#hero-shadow)" d="M6 156V36C6 23 18 11 31 11c15 0 25 12 25 27v118Z"/>
-      <path fill="#42317d" d="M9 156V38c0-13 9-22 21-22 14 0 22 10 22 23v117Z"/>
-    </g>
-    <path id="hero-high" d="M136 375V80c0-31 31-59 65-59 44 0 78 35 78 81v233c-3 15-15 19-28 15-14-4-22-16-22-32V103C229 81 210 64 188 64S147 79 147 99V375Z"/>
-    <clipPath id="hero-high-clip"><use href="#hero-high"/></clipPath>
-    <clipPath id="hero-pillar-base"><rect width="400" height="372"/></clipPath>
-  </defs>
-  <g clip-path="url(#hero-pillar-base)">
-  <g transform="translate(41 145) scale(1.86)">
-    <path fill="#1c153b" d="M0 155V28C0 13 14 0 30 0c19 0 32 15 32 33v122Z"/>
-    <use href="#hero-side-lit"/>
-  </g>
-  <path fill="#1c153b" d="M136 389V80c0-31 31-59 65-59 44 0 78 35 78 81v251l-51 36Z"/>
-  <path fill="#1c153b" d="M192 61c25 0 39 17 39 42v230l-15-11V103c0-20-9-35-24-42Z"/>
-  <g clip-path="url(#hero-high-clip)">
-    <use href="#hero-high" fill="url(#hero-rim)"/>
-    <path fill="url(#hero-wall)" d="M140 380V86C140 57 170 35 201 35c40 0 73 32 73 69v253h-50V104C224 84 207 70 188 70S153 83 153 101v279Z"/>
-    <path fill="url(#hero-shadow)" d="M143 380V92C143 67 172 46 204 46c33 0 62 27 62 65v68c-1 24-11 38-23 43-8 4-14-4-19-13V104C224 84 207 70 188 70S153 83 153 101v279Z"/>
-    <path fill="#42317d" d="M145 380V96C145 73 171 54 202 54c30 0 53 24 53 56v54c0 21-13 28-31 20V104C224 84 207 70 188 70S153 83 153 101v279Z"/>
-    <path fill="url(#hero-glow)" d="M228 165c9 20 29 24 42 5 6-9 10-22 13-38v162c-2 14-10 24-22 24-19 0-33-14-33-34Z"/>
-  </g>
-  <g transform="translate(260 199) scale(1.65)">
-    <path fill="#1c153b" d="M0 155V28C0 13 14 0 30 0c19 0 32 15 32 33v122Z"/>
-    <use href="#hero-side-lit"/>
-  </g>
-  </g>
-  <path fill="url(#hero-mist)" d="M12 372c0-11 13-19 28-17 8-17 23-25 40-22 16 2 28 12 35 25 12-10 26-11 39-5 6-23 23-37 46-37 20 0 38 12 46 32 12-7 26-6 36 2 10-14 25-19 41-16 17 3 28 13 34 27 17-5 31 3 31 16 0 14-16 23-35 20-10 10-30 13-47 7-14 8-34 9-51 3-17 9-39 10-59 3-19 7-39 5-54-3-18 6-37 4-50-4-17 5-33 2-44-7-21 2-36-8-36-24Z"/>
-</svg>
-
-      </div>
-      <h1>The theme of the Universe</h1>
-      <p class="lead">
-        <strong>Nebruma Dark</strong> pairs a deep violet-black void with electric turquoise control flow, sky-blue strings, gold numbers and nebula purple. <strong>Nebruma Light</strong> keeps every semantic role crisp on a pale mist base.
-      </p>
-      <div class="badges">
-        <span class="badge"><span class="dot" style="background:var(--nebruma-mint)"></span>WCAG AA ≥ 4.5:1 (comments included)</span>
-        <span class="badge"><span class="dot" style="background:var(--nebruma-comet)"></span>34 ports</span>
-        <span class="badge"><span class="dot" style="background:var(--nebruma-nova)"></span>@nebruma/palette v0.1.2</span>
-      </div>
+    <div class="hero">
+      <h1>The theme of the
+        <span class="universe">
+          <svg class="orbit" viewBox="0 0 620 156" aria-hidden="true">
+            <defs>
+              <linearGradient id="trail">
+                <stop stop-color="var(--nebruma-sky)"/><stop offset=".34" stop-color="var(--nebruma-lavender)" stop-opacity=".2"/>
+                <stop offset=".7" stop-color="var(--nebruma-plasma)" stop-opacity=".12"/><stop offset="1" stop-color="var(--nebruma-pink)"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="310" cy="78" rx="310" ry="45" transform="rotate(-10 310 78)" stroke="url(#trail)" stroke-width="1"/>
+            <path class="glint" d="M44 86q1 14 13 15-12 1-13 15-1-14-13-15 12-1 13-15Z"/>
+            <path class="glint" d="M578 -10q2 19 17 20-15 2-17 20-2-18-17-20 15-1 17-20Z"/>
+          </svg>
+          <span>Universe</span>
+        </span>
+      </h1>
+      <p class="lead">A space-inspired colour scheme for your editor, terminal and developer tools. Available in Dark and Light.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#ports">Browse all 34 ports</a>
-        <a class="btn" href="#palette">Inspect palette &amp; contrast</a>
-        <a class="btn" href="https://github.com/nebruma">github.com/nebruma</a>
+        <a class="btn btn-primary" href="#ports">
+          Browse 34 ports
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+        </a>
+        <a class="btn" href="#palette">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2.6 0 3-1.9 1.9-3.4-.9-1.4 0-3.1 1.7-3.1H18c2 0 3-1.5 3-3.4C21 6.7 16.9 3 12 3Z"/><path stroke-width="2.8" d="M7.4 14h0m.7-4.9h0m4.2-1.9h0m4.1 2.2h0"/></svg>
+          Explore palette
+        </a>
       </div>
 
-      <div class="editor-frame">
+      <div class="editor-frame" id="preview">
         <div class="editor-bar">
           <div class="traffic" aria-hidden="true">
             <span style="background:var(--nebruma-mars)"></span>
             <span style="background:var(--nebruma-nova)"></span>
             <span style="background:var(--nebruma-mint)"></span>
           </div>
-          <div class="tabs" role="tablist" aria-label="Code language preview">
-            <button type="button" role="tab" data-lang="ts" aria-selected="true">orbit.ts</button>
-            <button type="button" role="tab" data-lang="rs" aria-selected="false">nebula.rs</button>
-            <button type="button" role="tab" data-lang="py" aria-selected="false">contrast.py</button>
-            <button type="button" role="tab" data-lang="diff" aria-selected="false">git diff</button>
+          <div class="tabs mono" role="tablist" aria-label="Code language preview">
+            <button type="button" role="tab" data-lang="ts" aria-selected="true"><span class="ts-icon" aria-hidden="true">TS</span>orbit.ts</button>
+            <button type="button" role="tab" data-lang="rs" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="rs-icon"><circle cx="12" cy="12" r="9" stroke-width="2.5"/><circle cx="12" cy="12" r="11" stroke-dasharray="2 2"/><path d="M9 17V7h4a3 3 0 1 1 0 6H9m4 0 3 4"/></svg>nebula.rs</button>
+            <button type="button" role="tab" data-lang="py" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="py-icon"><path fill="var(--nebruma-sky)" d="M12 1C6 1 6 3 6 6h6v1H4c-4 0-5 10 0 10h1v-2a4 4 0 0 1 4-4h6a3 3 0 0 0 3-3V4c0-2-2-3-6-3ZM9 3a1 1 0 1 1 0 2 1 1 0 1 1 0-2Z"/><path fill="var(--nebruma-sun)" d="M12 23c6 0 6-2 6-5h-6v-1h8c4 0 5-10 0-10h-1v2a4 4 0 0 1-4 4H9a3 3 0 0 0-3 3v4c0 2 2 3 6 3Zm3-2a1 1 0 1 1 0-2 1 1 0 1 1 0 2Z"/></svg>contrast.py</button>
+            <button type="button" role="tab" data-lang="diff" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="diff-icon"><path d="M6 4v10M2 9h8m3 7h9"/></svg>git diff</button>
           </div>
-          <span class="mono" style="font-size:0.78rem;color:var(--nebruma-comment)" id="preview-flavour-label">Nebruma Dark</span>
+          <span id="preview-flavour-label" class="mono">Nebruma Dark</span>
         </div>
-        <div class="editor-body mono" id="code-preview"></div>
+        <div class="editor-content">
+          <div class="editor-body mono" id="code-preview" role="tabpanel" tabindex="0"></div>
+          <div class="solar-system" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="planet"></div>
+            <div class="planet"></div>
+            <div class="planet"></div>
+          </div>
+        </div>
         <div class="editor-status mono">
           <div><span class="mode-pill">NORMAL</span><span id="status-file">orbit.ts</span></div>
           <div>UTF-8 · LF · @nebruma/palette v0.1.2</div>
@@ -952,7 +1123,7 @@
 }</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/nvim</span>
+            <span class="mono">nebruma/nvim</span>
             <a href="https://github.com/nebruma/nvim">Repository →</a>
           </div>
         </article>
@@ -969,7 +1140,7 @@ set termguicolors
 colorscheme nebruma</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/vim</span>
+            <span class="mono">nebruma/vim</span>
             <a href="https://github.com/nebruma/vim">Repository →</a>
           </div>
         </article>
@@ -987,7 +1158,7 @@ git clone https://github.com/nebruma/vscode ~/.vscode/extensions/nebruma.nebruma
 # For Cursor, use ~/.cursor/extensions instead.</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/vscode</span>
+            <span class="mono">nebruma/vscode</span>
             <a href="https://github.com/nebruma/vscode">Repository →</a>
           </div>
         </article>
@@ -1003,7 +1174,7 @@ git clone https://github.com/nebruma/vscode ~/.vscode/extensions/nebruma.nebruma
 # Settings → Editor → Color Scheme → Import Scheme → IntelliJ IDEA color scheme</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/jetbrains</span>
+            <span class="mono">nebruma/jetbrains</span>
             <a href="https://github.com/nebruma/jetbrains">Repository →</a>
           </div>
         </article>
@@ -1020,7 +1191,7 @@ curl -fsSL https://raw.githubusercontent.com/nebruma/zed/main/themes/nebruma.jso
 # Select Nebruma Dark or Light in the theme selector.</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/zed</span>
+            <span class="mono">nebruma/zed</span>
             <a href="https://github.com/nebruma/zed">Repository →</a>
           </div>
         </article>
@@ -1036,7 +1207,7 @@ curl -fsSL https://raw.githubusercontent.com/nebruma/zed/main/themes/nebruma.jso
 # into your Sublime Text Packages/User/ directory</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/sublime-text</span>
+            <span class="mono">nebruma/sublime-text</span>
             <a href="https://github.com/nebruma/sublime-text">Repository →</a>
           </div>
         </article>
@@ -1052,7 +1223,7 @@ curl -fsSL https://raw.githubusercontent.com/nebruma/zed/main/themes/nebruma.jso
 (load-theme 'nebruma-dark t)</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/emacs</span>
+            <span class="mono">nebruma/emacs</span>
             <a href="https://github.com/nebruma/emacs">Repository →</a>
           </div>
         </article>
@@ -1069,7 +1240,7 @@ curl -fsSL https://raw.githubusercontent.com/nebruma/zed/main/themes/nebruma.jso
 theme = &quot;nebruma_dark&quot;</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/helix</span>
+            <span class="mono">nebruma/helix</span>
             <a href="https://github.com/nebruma/helix">Repository →</a>
           </div>
         </article>
@@ -1084,7 +1255,7 @@ theme = &quot;nebruma_dark&quot;</code></pre>
             <pre class="port-code mono"><code>cp themes/*.xccolortheme ~/Library/Developer/Xcode/UserData/FontAndColorThemes/</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/xcode</span>
+            <span class="mono">nebruma/xcode</span>
             <a href="https://github.com/nebruma/xcode">Repository →</a>
           </div>
         </article>
@@ -1100,7 +1271,7 @@ theme = &quot;nebruma_dark&quot;</code></pre>
 # Then Settings → Style Configurator → Select theme</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/notepad-plus-plus</span>
+            <span class="mono">nebruma/notepad-plus-plus</span>
             <a href="https://github.com/nebruma/notepad-plus-plus">Repository →</a>
           </div>
         </article>
@@ -1118,7 +1289,7 @@ theme = dark:nebruma-dark,light:nebruma-light
 # Rex: Settings → Themes → Import Theme → select themes/nebruma-dark</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/ghostty</span>
+            <span class="mono">nebruma/ghostty</span>
             <a href="https://github.com/nebruma/ghostty">Repository →</a>
           </div>
         </article>
@@ -1134,7 +1305,7 @@ theme = dark:nebruma-dark,light:nebruma-light
 # Then select in iTerm2 → Settings → Profiles → Colors → Color Presets</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/iterm2</span>
+            <span class="mono">nebruma/iterm2</span>
             <a href="https://github.com/nebruma/iterm2">Repository →</a>
           </div>
         </article>
@@ -1151,7 +1322,7 @@ theme = dark:nebruma-dark,light:nebruma-light
 include nebruma-dark.conf</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/kitty</span>
+            <span class="mono">nebruma/kitty</span>
             <a href="https://github.com/nebruma/kitty">Repository →</a>
           </div>
         </article>
@@ -1168,7 +1339,7 @@ include nebruma-dark.conf</code></pre>
 import = [&quot;~/.config/alacritty/themes/nebruma-dark.toml&quot;]</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/alacritty</span>
+            <span class="mono">nebruma/alacritty</span>
             <a href="https://github.com/nebruma/alacritty">Repository →</a>
           </div>
         </article>
@@ -1185,7 +1356,7 @@ import = [&quot;~/.config/alacritty/themes/nebruma-dark.toml&quot;]</code></pre>
 config.color_scheme = &quot;Nebruma Dark&quot;</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/wezterm</span>
+            <span class="mono">nebruma/wezterm</span>
             <a href="https://github.com/nebruma/wezterm">Repository →</a>
           </div>
         </article>
@@ -1201,7 +1372,7 @@ config.color_scheme = &quot;Nebruma Dark&quot;</code></pre>
 # of your Windows Terminal settings.json, then set &quot;colorScheme&quot;: &quot;Nebruma Dark&quot;</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/windows-terminal</span>
+            <span class="mono">nebruma/windows-terminal</span>
             <a href="https://github.com/nebruma/windows-terminal">Repository →</a>
           </div>
         </article>
@@ -1217,7 +1388,7 @@ config.color_scheme = &quot;Nebruma Dark&quot;</code></pre>
 cp themes/nebruma_*.yaml ~/.warp/themes/</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/warp</span>
+            <span class="mono">nebruma/warp</span>
             <a href="https://github.com/nebruma/warp">Repository →</a>
           </div>
         </article>
@@ -1233,7 +1404,7 @@ cp themes/nebruma_*.yaml ~/.warp/themes/</code></pre>
 # Set as Default in Terminal → Settings → Profiles</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/terminal-app</span>
+            <span class="mono">nebruma/terminal-app</span>
             <a href="https://github.com/nebruma/terminal-app">Repository →</a>
           </div>
         </article>
@@ -1250,7 +1421,7 @@ set -g @nebruma_flavour 'dark'
 set -g @plugin 'nebruma/tmux'</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/tmux</span>
+            <span class="mono">nebruma/tmux</span>
             <a href="https://github.com/nebruma/tmux">Repository →</a>
           </div>
         </article>
@@ -1268,7 +1439,7 @@ config: { nebruma: { flavor: &quot;dark&quot; } },
 localPlugins: [&quot;hyper-nebruma&quot;],</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/hyper</span>
+            <span class="mono">nebruma/hyper</span>
             <a href="https://github.com/nebruma/hyper">Repository →</a>
           </div>
         </article>
@@ -1283,7 +1454,7 @@ localPlugins: [&quot;hyper-nebruma&quot;],</code></pre>
             <pre class="port-code mono"><code># Ask T3 Code to apply themes/nebruma.json as &quot;nebruma&quot;</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/t3code</span>
+            <span class="mono">nebruma/t3code</span>
             <a href="https://github.com/nebruma/t3code">Repository →</a>
           </div>
         </article>
@@ -1300,7 +1471,7 @@ localPlugins: [&quot;hyper-nebruma&quot;],</code></pre>
 # Terminal: use a Nebruma terminal theme, then /theme → an ANSI colours theme</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/claude-code</span>
+            <span class="mono">nebruma/claude-code</span>
             <a href="https://github.com/nebruma/claude-code">Repository →</a>
           </div>
         </article>
@@ -1316,7 +1487,7 @@ localPlugins: [&quot;hyper-nebruma&quot;],</code></pre>
 &lt;!-- Or import themes/nebruma-dark.css / themes/nebruma-light.css --&gt;</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/highlightjs</span>
+            <span class="mono">nebruma/highlightjs</span>
             <a href="https://github.com/nebruma/highlightjs">Repository →</a>
           </div>
         </article>
@@ -1331,7 +1502,7 @@ localPlugins: [&quot;hyper-nebruma&quot;],</code></pre>
             <pre class="port-code mono"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;themes/nebruma.css&quot; /&gt;</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/prism</span>
+            <span class="mono">nebruma/prism</span>
             <a href="https://github.com/nebruma/prism">Repository →</a>
           </div>
         </article>
@@ -1349,7 +1520,7 @@ bat cache --build
 # Use with: bat --theme=&quot;Nebruma Dark&quot;</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/bat</span>
+            <span class="mono">nebruma/bat</span>
             <a href="https://github.com/nebruma/bat">Repository →</a>
           </div>
         </article>
@@ -1367,7 +1538,7 @@ source /path/to/nebruma/fzf/themes/nebruma-dark.sh
 source /path/to/nebruma/fzf/themes/nebruma-dark.fish</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/fzf</span>
+            <span class="mono">nebruma/fzf</span>
             <a href="https://github.com/nebruma/fzf">Repository →</a>
           </div>
         </article>
@@ -1383,7 +1554,7 @@ source /path/to/nebruma/fzf/themes/nebruma-dark.fish</code></pre>
 # into ~/.config/lazygit/config.yml</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/lazygit</span>
+            <span class="mono">nebruma/lazygit</span>
             <a href="https://github.com/nebruma/lazygit">Repository →</a>
           </div>
         </article>
@@ -1399,7 +1570,7 @@ source /path/to/nebruma/fzf/themes/nebruma-dark.fish</code></pre>
 # Select &quot;nebruma-dark&quot; in btop Options → Color theme</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/btop</span>
+            <span class="mono">nebruma/btop</span>
             <a href="https://github.com/nebruma/btop">Repository →</a>
           </div>
         </article>
@@ -1415,7 +1586,7 @@ source /path/to/nebruma/fzf/themes/nebruma-dark.fish</code></pre>
 # &lt;vault&gt;/.obsidian/themes/Nebruma/</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/obsidian</span>
+            <span class="mono">nebruma/obsidian</span>
             <a href="https://github.com/nebruma/obsidian">Repository →</a>
           </div>
         </article>
@@ -1432,7 +1603,7 @@ cp themes/nebruma.json ~/.config/opencode/themes/
 # Set &quot;theme&quot;: &quot;nebruma&quot; in ~/.config/opencode/opencode.json</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/opencode</span>
+            <span class="mono">nebruma/opencode</span>
             <a href="https://github.com/nebruma/opencode">Repository →</a>
           </div>
         </article>
@@ -1448,7 +1619,7 @@ cp themes/nebruma.json ~/.config/opencode/themes/
 # Select themes/dark or themes/light</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/chrome</span>
+            <span class="mono">nebruma/chrome</span>
             <a href="https://github.com/nebruma/chrome">Repository →</a>
           </div>
         </article>
@@ -1464,7 +1635,7 @@ cp themes/nebruma.json ~/.config/opencode/themes/
 # themes/nebruma-dark.txt or themes/nebruma-light.txt</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/slack</span>
+            <span class="mono">nebruma/slack</span>
             <a href="https://github.com/nebruma/slack">Repository →</a>
           </div>
         </article>
@@ -1480,7 +1651,7 @@ cp themes/nebruma.json ~/.config/opencode/themes/
 # then Raycast Settings → Appearance → Nebruma Dark / Light</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/raycast</span>
+            <span class="mono">nebruma/raycast</span>
             <a href="https://github.com/nebruma/raycast">Repository →</a>
           </div>
         </article>
@@ -1496,7 +1667,7 @@ cp themes/nebruma.json ~/.config/opencode/themes/
 # then Settings → Theme → Custom → Save</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/monkeytype</span>
+            <span class="mono">nebruma/monkeytype</span>
             <a href="https://github.com/nebruma/monkeytype">Repository →</a>
           </div>
         </article>
@@ -1511,7 +1682,7 @@ cp themes/nebruma.json ~/.config/opencode/themes/
             <pre class="port-code mono"><code>npm install @nebruma/palette</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/palette</span>
+            <span class="mono">nebruma/palette</span>
             <a href="https://github.com/nebruma/palette">Repository →</a>
           </div>
         </article>
@@ -1527,7 +1698,7 @@ cp themes/nebruma.json ~/.config/opencode/themes/
 # https://github.com/nebruma/wallpapers</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/wallpapers</span>
+            <span class="mono">nebruma/wallpapers</span>
             <a href="https://github.com/nebruma/wallpapers">Repository →</a>
           </div>
         </article>
@@ -1544,7 +1715,7 @@ cd nebruma.com
 npm install &amp;&amp; npm run build</code></pre>
           </details>
           <div class="port-foot">
-            <span class="mono" style="color:var(--nebruma-overlay1)">nebruma/nebruma.com</span>
+            <span class="mono">nebruma/nebruma.com</span>
             <a href="https://github.com/nebruma/nebruma.com">Repository →</a>
           </div>
         </article>
@@ -1569,22 +1740,21 @@ npm install &amp;&amp; npm run build</code></pre>
       ts: {
         file: "orbit.ts",
         lines: [
-          '<span class="tk-cm">// Nebruma: italic declaration keywords, parameters and comments.</span>',
-          '<span class="tk-flw">import</span> <span class="tk-pu">{</span> <span class="tk-ty">Spectrum</span><span class="tk-pu">,</span> <span class="tk-fn">measureContrast</span> <span class="tk-pu">}</span> <span class="tk-flw">from</span> <span class="tk-st">"@nebruma/palette"</span><span class="tk-pu">;</span>',
+          '<span class="tk-cm">// Three planets, one star</span>',
+          '<span class="tk-kw">const</span> <span class="tk-va">planets</span> <span class="tk-op">=</span> <span class="tk-pu">[</span>',
+          '  <span class="tk-pu">{</span> <span class="tk-pr">radius</span><span class="tk-pu">:</span> <span class="tk-nu">50</span><span class="tk-pu">,</span> <span class="tk-pr">colour</span><span class="tk-pu">:</span> <span class="tk-st">"sky"</span> <span class="tk-pu">},</span>',
+          '  <span class="tk-pu">{</span> <span class="tk-pr">radius</span><span class="tk-pu">:</span> <span class="tk-nu">80</span><span class="tk-pu">,</span> <span class="tk-pr">colour</span><span class="tk-pu">:</span> <span class="tk-st">"plasma"</span> <span class="tk-pu">},</span>',
+          '  <span class="tk-pu">{</span> <span class="tk-pr">radius</span><span class="tk-pu">:</span> <span class="tk-nu">114</span><span class="tk-pu">,</span> <span class="tk-pr">colour</span><span class="tk-pu">:</span> <span class="tk-st">"comet"</span> <span class="tk-pu">},</span>',
+          '<span class="tk-pu">];</span>',
           '',
-          '<span class="tk-kw">export interface</span> <span class="tk-ty">StarField</span> <span class="tk-pu">{</span>',
-          '  <span class="tk-pr">name</span><span class="tk-pu">:</span> <span class="tk-ty">string</span><span class="tk-pu">;</span>',
-          '  <span class="tk-pr">luminance</span><span class="tk-pu">:</span> <span class="tk-ty">number</span><span class="tk-pu">;</span>',
-          '  <span class="tk-pr">accessible</span><span class="tk-pu">:</span> <span class="tk-ty">boolean</span><span class="tk-pu">;</span>',
-          '<span class="tk-pu">}</span>',
-          '',
-          '<span class="tk-kw">export function</span> <span class="tk-fn">resolveFlavour</span><span class="tk-pu">(</span><span class="tk-pm">id</span><span class="tk-pu">:</span> <span class="tk-ty">string</span><span class="tk-pu">,</span> <span class="tk-pm">minRatio</span> <span class="tk-op">=</span> <span class="tk-nu">4.5</span><span class="tk-pu">):</span> <span class="tk-ty">StarField</span> <span class="tk-pu">{</span>',
-          '  <span class="tk-kw">const</span> <span class="tk-va">ratio</span> <span class="tk-op">=</span> <span class="tk-fn">measureContrast</span><span class="tk-pu">(</span><span class="tk-pm">id</span><span class="tk-pu">,</span> <span class="tk-st">"#0d0c16"</span><span class="tk-pu">);</span>',
-          '  <span class="tk-ctl">if</span> <span class="tk-pu">(</span><span class="tk-va">ratio</span> <span class="tk-op">&lt;</span> <span class="tk-pm">minRatio</span><span class="tk-pu">)</span> <span class="tk-exc">throw</span> <span class="tk-kw">new</span> <span class="tk-bi">Error</span><span class="tk-pu">(</span><span class="tk-st">`Contrast too low: <span class="tk-es">${ratio}</span>`</span><span class="tk-pu">);</span>',
-          '  <span class="tk-flw">return</span> <span class="tk-pu">{</span> <span class="tk-pr">name</span><span class="tk-pu">:</span> <span class="tk-sel"><span class="tk-st">"Nebruma"</span></span><span class="tk-pu">,</span> <span class="tk-pr">luminance</span><span class="tk-pu">:</span> <span class="tk-va">ratio</span><span class="tk-pu">,</span> <span class="tk-pr">accessible</span><span class="tk-pu">:</span> <span class="tk-nu">true</span> <span class="tk-pu">};</span>',
+          '<span class="tk-kw">function</span> <span class="tk-fn">orbit</span><span class="tk-pu">(</span><span class="tk-pm">r</span><span class="tk-pu">:</span> <span class="tk-ty">number</span><span class="tk-pu">,</span> <span class="tk-pm">t</span><span class="tk-pu">:</span> <span class="tk-ty">number</span><span class="tk-pu">) {</span>',
+          '  <span class="tk-flw">return</span> <span class="tk-pu">{</span>',
+          '    <span class="tk-pr">x</span><span class="tk-pu">:</span> <span class="tk-va">r</span> <span class="tk-op">*</span> <span class="tk-bi">Math</span><span class="tk-pu">.</span><span class="tk-fn">cos</span><span class="tk-pu">(</span><span class="tk-pm">t</span><span class="tk-pu">),</span>',
+          '    <span class="tk-pr">y</span><span class="tk-pu">:</span> <span class="tk-va">r</span> <span class="tk-op">*</span> <span class="tk-bi">Math</span><span class="tk-pu">.</span><span class="tk-fn">sin</span><span class="tk-pu">(</span><span class="tk-pm">t</span><span class="tk-pu">),</span>',
+          '  <span class="tk-pu">};</span>',
           '<span class="tk-pu">}</span>',
         ],
-        active: 11,
+        active: 8,
       },
       rs: {
         file: "nebula.rs",
@@ -1657,6 +1827,8 @@ npm install &amp;&amp; npm run build</code></pre>
     function renderCode() {
       const s = SAMPLES[currentLang];
       const host = document.getElementById("code-preview");
+      document.querySelector(".solar-system").hidden = currentLang !== "ts";
+      host.setAttribute("aria-label", s.file);
       document.getElementById("status-file").textContent = s.file;
       host.innerHTML = s.lines.map((line, i) => {
         const n = i + 1;
@@ -1672,8 +1844,8 @@ npm install &amp;&amp; npm run build</code></pre>
         const hex = f.colors[key];
         const ratio = f.contrasts[key];
         const aa = ratio >= 4.5;
-        return `<button type="button" class="swatch" data-copy="${hex}" data-label="${key}">
-          <span class="swatch-chip" style="background:${hex}"></span>
+        return `<button type="button" class="swatch" style="--ink:${hex}" data-copy="${hex}" data-label="${key}">
+          <span class="swatch-chip"></span>
           <span class="swatch-top"><span class="swatch-name">${key}</span><span class="swatch-hex mono">${hex}</span></span>
           <span class="swatch-meta"><span>${note || "Neutral"}</span><span class="ratio-pill mono${aa ? " aa" : ""}">${ratio}:1</span></span>
         </button>`;
@@ -1709,11 +1881,29 @@ npm install &amp;&amp; npm run build</code></pre>
       b.addEventListener("click", () => setMode(b.dataset.setMode));
     });
 
-    document.querySelectorAll("[data-lang]").forEach((b) => {
+    const tabs = [...document.querySelectorAll("[data-lang]")];
+    tabs.forEach((b, index) => {
+      b.tabIndex = index === 0 ? 0 : -1;
+      b.setAttribute("aria-controls", "code-preview");
       b.addEventListener("click", () => {
         currentLang = b.dataset.lang;
-        document.querySelectorAll("[data-lang]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+        tabs.forEach((x) => {
+          x.setAttribute("aria-selected", String(x === b));
+          x.tabIndex = x === b ? 0 : -1;
+        });
         renderCode();
+      });
+      b.addEventListener("keydown", (event) => {
+        const target = {
+          ArrowRight: tabs[(index + 1) % tabs.length],
+          ArrowLeft: tabs[(index + tabs.length - 1) % tabs.length],
+          Home: tabs[0],
+          End: tabs[tabs.length - 1],
+        }[event.key];
+        if (!target) return;
+        event.preventDefault();
+        target.focus();
+        target.click();
       });
     });
 
@@ -1740,6 +1930,183 @@ npm install &amp;&amp; npm run build</code></pre>
 
     setMode(currentMode);
     renderCode();
+  </script>
+  <script>
+(() => {
+  const root = document.documentElement;
+  const toggle = document.getElementById("motion");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const canvas = document.getElementById("stars");
+  const ctx = canvas.getContext("2d");
+  const vista = document.querySelector(".vista");
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+
+  function prefersPause() {
+    if (reduced.matches) return true;
+    try {
+      return localStorage.getItem("nebruma-motion") === "paused";
+    } catch {
+      return false;
+    }
+  }
+
+  let paused = prefersPause();
+  let width, height, stars;
+  let frame, lastTime, elapsed = 0;
+  let pointerX = 0, pointerY = 0;
+  let offsetX = 0, offsetY = 0;
+  let meteor, nextMeteor = 2;
+
+  function resize() {
+    if (!ctx) return;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    // Keep the fill cost bounded on high-density and large displays.
+    const scale = Math.min(window.devicePixelRatio, 2, Math.sqrt(3200000 / (width * height)));
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const count = Math.min(360, Math.ceil(width * height / 4600));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      depth: .25 + Math.random() ** 3,
+      phase: Math.random() * Math.PI * 2,
+      speed: .6 + Math.random() * 1.4,
+    }));
+    draw();
+  }
+
+  function drawMeteor() {
+    if (elapsed < nextMeteor) return;
+    if (!meteor) {
+      meteor = {
+        x: (.24 + Math.random() * .76) * width,
+        y: (.05 + Math.random() * .45) * height,
+        angle: -.35 - Math.random() * .37,
+        distance: Math.min(530, width * .55),
+      };
+    }
+    const progress = (elapsed - nextMeteor) / 1.35;
+    if (progress >= 1) {
+      nextMeteor = elapsed + 5 + Math.random() * 7;
+      meteor = null;
+      return;
+    }
+    ctx.save();
+    ctx.translate(meteor.x, meteor.y);
+    ctx.rotate(meteor.angle);
+    ctx.translate(-meteor.distance * progress, 0);
+    ctx.globalAlpha = Math.sin(progress * Math.PI) * .85;
+    const length = meteor.distance * .4;
+    const trail = ctx.createLinearGradient(0, 0, length, 0);
+    trail.addColorStop(0, "#ffffff");
+    trail.addColorStop(.25, "#acd6ffa0");
+    trail.addColorStop(1, "#b796ff00");
+    ctx.fillStyle = trail;
+    ctx.beginPath();
+    ctx.moveTo(0, -1.2);
+    ctx.lineTo(length, 0);
+    ctx.lineTo(0, 1.2);
+    ctx.fill();
+    ctx.shadowColor = "#8ebeff";
+    ctx.shadowBlur = 9;
+    ctx.fillStyle = "white";
+    ctx.beginPath();
+    ctx.arc(0, 0, 1.65, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (const { x, y, depth, phase, speed } of stars) {
+      const px = x + offsetX * depth + Math.sin(elapsed * .17 + phase) * depth * 14;
+      const py = (y + height + offsetY * depth - elapsed * depth * 3.5 % height) % height;
+      const light = .57 + .38 * Math.sin(elapsed * speed + phase);
+      const size = .32 + depth * .78;
+      ctx.globalAlpha = light * Math.min(1, depth);
+      ctx.fillStyle = phase < 2 ? "#a5d6ff" : phase < 4 ? "#ffcded" : "#ffffff";
+      ctx.beginPath();
+      ctx.arc(px, py, size, 0, Math.PI * 2);
+      ctx.fill();
+      if (depth > 1.16) {
+        const ray = size * light * 5;
+        ctx.globalAlpha *= .48;
+        ctx.fillRect(px - ray, py - .4, ray * 2, .8);
+        ctx.fillRect(px - .4, py - ray, .8, ray * 2);
+      }
+    }
+    ctx.globalAlpha = 1;
+    drawMeteor();
+  }
+
+  function animate(now) {
+    frame = requestAnimationFrame(animate);
+    const dt = now - lastTime;
+    if (dt < 32) return;
+    elapsed += Math.min(dt, 100) / 1000;
+    lastTime = now;
+    if (Math.abs(pointerX - offsetX) + Math.abs(pointerY - offsetY) > .05) {
+      offsetX += (pointerX - offsetX) * .09;
+      offsetY += (pointerY - offsetY) * .09;
+      vista.style.transform = "translate(" + offsetX * .35 + "px," + offsetY * .35 + "px)";
+    }
+    draw();
+  }
+
+  function updateMotion() {
+    const running = !paused && !document.hidden;
+    root.toggleAttribute("data-motion", running);
+    root.toggleAttribute("data-paused", paused);
+    toggle.title = paused ? "Play animations" : "Pause animations";
+    toggle.setAttribute("aria-label", toggle.title);
+    cancelAnimationFrame(frame);
+    if (running && ctx) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
+  }
+
+  toggle.addEventListener("click", () => {
+    paused = !paused;
+    try {
+      localStorage.setItem("nebruma-motion", paused ? "paused" : "playing");
+    } catch {}
+    updateMotion();
+  });
+  reduced.addEventListener("change", () => {
+    paused = prefersPause();
+    updateMotion();
+  });
+  document.addEventListener("visibilitychange", updateMotion);
+  window.addEventListener("resize", resize);
+
+  // Stars shift faster than the distant planet. Only the card under the pointer tilts.
+  window.addEventListener("pointermove", (event) => {
+    if (paused || !finePointer.matches || event.pointerType === "touch") return;
+    pointerX = (0.5 - event.clientX / window.innerWidth) * 44;
+    pointerY = (0.5 - event.clientY / window.innerHeight) * 36;
+    const card = event.target.closest(".swatch, .port-card");
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - .5;
+    const y = (event.clientY - box.top) / box.height - .5;
+    card.style.setProperty("--tilt-x", -y * 7 + "deg");
+    card.style.setProperty("--tilt-y", x * 7 + "deg");
+  }, { passive: true });
+
+  const visibility = new IntersectionObserver((entries) => {
+    for (const entry of entries) entry.target.classList.toggle("in-view", entry.isIntersecting);
+  });
+  document.querySelectorAll(".port-card").forEach((card) => visibility.observe(card));
+
+  resize();
+  updateMotion();
+})();
+
   </script>
 </body>
 </html>
